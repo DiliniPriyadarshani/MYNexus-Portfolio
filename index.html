@@ -18,7 +18,7 @@
             --color-bg: #0A0A0A;
             --color-card: #1A1A1A;
             --color-heading: #FFFFFF;
-            --color-text: #F5F5F5;
+            --color-text: #F5F5F5;a
             --color-muted: #B0B0B0;
             --color-gold: #D4AF37;
             --color-gold-light: #E8C84A;
@@ -3054,44 +3054,27 @@ body.admin-mode .skill-management-actions{display:flex !important}
                 title: '👑 MYNexus Portfolio',
                 tools: 'HTML · CSS · JavaScript',
                 problem: 'Needed a premium, dark, and elegant personal brand to showcase my work.',
-                contribution: 'Full design, development, testing, and deployment.'
+                contribution: 'Full design, development, testing, and deployment.',
+                image: 'images/portfolio.png',
+                github: 'https://github.com/DiliniPriyadarshani/MYNexus-Portfolio'
             },
             {
                 id: 2,
-                title: '🌐 E-Commerce Website',
-                tools: 'React · Node.js · MongoDB',
-                problem: 'Small businesses needed an affordable online store.',
-                contribution: 'Built the front-end and integrated payment gateway.'
-            },
-            {
-                id: 3,
-                title: '📱 Mobile Weather App',
-                tools: 'Flutter · Dart · OpenWeather API',
-                problem: 'Users wanted a clean, real-time weather tracker.',
-                contribution: 'Designed UI and implemented API calls.'
-            },
-            {
-                id: 4,
-                title: '🤖 AI Chatbot Assistant',
-                tools: 'Python · TensorFlow · NLTK',
-                problem: 'Automate customer support for a local business.',
-                contribution: 'Trained the NLP model and developed the backend.'
-            },
-            {
-                id: 5,
-                title: '📊 Data Analytics Dashboard',
-                tools: 'Power BI · SQL · Excel',
-                problem: 'Company needed visual insights from sales data.',
-                contribution: 'Created interactive dashboards and reports.'
-            },
-            {
-                id: 6,
                 title: '💄 Cosmetics',
                 tools: 'Figma · HCI · UI/UX Design',
                 problem: 'A team-based HCI project for a beauty product e-commerce website.',
                 contribution: 'Designed the Login Page as my main contribution to the team project.',
                 image: 'images/login-page.png',
                 github: 'https://github.com/DiliniPriyadarshani/Cosmetics-hci-project'
+            },
+            {
+                id: 3,
+                title: '📚 FocusFlow — AI Study Planner',
+                tools: 'React · Vite · JavaScript · CSS · AI',
+                problem: 'Students often struggle to organize study goals, available time, topics, and revision into a realistic study schedule.',
+                contribution: 'Designed and developed an AI-powered study planning web app with personalized study plans, progress tracking, calendar scheduling, focus sessions, and an interactive student dashboard.',
+                image: 'images/focusflow-project.png',
+                demo: 'https://focus-flow-project-coral.vercel.app'
             }
         ];
 
@@ -3099,25 +3082,23 @@ body.admin-mode .skill-management-actions{display:flex !important}
         let projects = savedProjects ? JSON.parse(savedProjects) : [...defaultProjects];
 
         // Keep project data in sync with the code defaults when a project already exists in localStorage.
+        // Replace the original placeholder projects with the three permanent projects.
+        const oldPlaceholderProjectTitles = [
+            '🌐 E-Commerce Website',
+            '📱 Mobile Weather App',
+            '🤖 AI Chatbot Assistant',
+            '📊 Data Analytics Dashboard'
+        ];
+        projects = projects.filter(project => !oldPlaceholderProjectTitles.includes(project.title));
+
         defaultProjects.forEach(defaultProject => {
             const existing = projects.find(p => Number(p.id) === Number(defaultProject.id));
             if (existing) {
-                if (defaultProject.image) existing.image = defaultProject.image;
-                if (defaultProject.github) existing.github = defaultProject.github;
-                if (defaultProject.demo) existing.demo = defaultProject.demo;
-            } else if (defaultProject.id === 6) {
+                Object.assign(existing, defaultProject);
+            } else {
                 projects.push({ ...defaultProject });
             }
         });
-
-        // Add the current FocusFlow live demo to the already-saved project once,
-        // without overwriting a different demo URL if one has already been added.
-        const focusFlowProject = projects.find(project =>
-            project.title && project.title.toLowerCase().includes('focusflow')
-        );
-        if (focusFlowProject && !focusFlowProject.demo) {
-            focusFlowProject.demo = 'https://focus-flow-project-coral.vercel.app';
-        }
 
         localStorage.setItem("mynexusProjects", JSON.stringify(projects));
 
@@ -3129,24 +3110,11 @@ body.admin-mode .skill-management-actions{display:flex !important}
         const defaultCertificates = [
             {
                 id: 1,
-                title: 'Web Development Certificate',
-                issuer: 'Online Learning Platform',
-                date: '2026',
-                credential: 'Add credential ID / verification link'
-            },
-            {
-                id: 2,
-                title: 'Python Programming Certificate',
-                issuer: 'Professional Training Program',
-                date: '2026',
-                credential: 'Add credential ID / verification link'
-            },
-            {
-                id: 3,
-                title: 'UI/UX Design Certificate',
-                issuer: 'Design & Technology Program',
-                date: '2026',
-                credential: 'Add credential ID / verification link'
+                title: 'Diploma Course in COMPUTER SCIENCE',
+                issuer: 'SLTCA Scholarship Program',
+                date: '2023',
+                credential: 'WP447/R78/IsIndWD',
+                image: 'assets/diploma-cer.png'
             }
         ];
 
@@ -3155,6 +3123,26 @@ body.admin-mode .skill-management-actions{display:flex !important}
         if (!savedCertificates) {
             localStorage.setItem("mynexusCertificates", JSON.stringify(certificates));
         }
+
+        // Keep the permanent certificate data available when an older localStorage copy already exists.
+        // Replace the original placeholder certificates with the permanent certificate.
+        certificates = certificates.filter(certificate =>
+            certificate.id === 1 || ![
+                'Web Development Certificate',
+                'Python Programming Certificate',
+                'UI/UX Design Certificate'
+            ].includes(certificate.title)
+        );
+
+        defaultCertificates.forEach(defaultCertificate => {
+            const existing = certificates.find(c => Number(c.id) === Number(defaultCertificate.id));
+            if (existing) {
+                Object.assign(existing, defaultCertificate);
+            } else {
+                certificates.push({ ...defaultCertificate });
+            }
+        });
+        localStorage.setItem("mynexusCertificates", JSON.stringify(certificates));
 
         let nextCertificateId = certificates.length
             ? Math.max(...certificates.map(c => Number(c.id) || 0)) + 1
