@@ -1,0 +1,3447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MYNexus</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* =========================================================
+                   MYNEXUS Gold Theme
+                   ========================================================= */
+        :root {
+            --color-bg: #0A0A0A;
+            --color-card: #1A1A1A;
+            --color-heading: #FFFFFF;
+            --color-text: #F5F5F5;
+            --color-muted: #B0B0B0;
+            --color-gold: #D4AF37;
+            --color-gold-light: #E8C84A;
+            --color-glow: rgba(212, 175, 55, 0.3);
+            --color-border: rgba(212, 175, 55, 0.15);
+            --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.8);
+            --color-soft: #38BDF8;
+            --color-soft-glow: rgba(56, 189, 248, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =========================================================
+                   NAVIGATION
+                   ========================================================= */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            padding: 14px 0;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: none;
+            transition: 0.3s;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo {
+            color: var(--color-heading);
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--color-gold);
+            text-shadow: 0 0 30px var(--color-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .nav-links a i {
+            font-size: 13px;
+            color: var(--color-gold);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--color-gold);
+            color: var(--color-bg);
+            box-shadow: 0 0 40px var(--color-glow);
+        }
+        .nav-links a:hover i,
+        .nav-links a.active i {
+            color: var(--color-bg);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--color-heading);
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        /* =========================================================
+                   PAGE SECTIONS
+                   ========================================================= */
+        .page-section {
+            display: block;
+            padding: 110px 0 85px;
+            min-height: auto;
+            border-bottom: none !important;
+            scroll-margin-top: 80px;
+            background: transparent !important;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =========================================================
+                   HERO SECTION (Home)
+                   ========================================================= */
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at 70% 30%, #1A1A1A, #0A0A0A 85%);
+            position: relative;
+            overflow: hidden;
+            padding: 125px 0 90px;
+            border-bottom: none !important;
+        }
+
+        #home .geo-shape {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        #home .geo-shape:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            top: -200px;
+            right: -200px;
+            background: radial-gradient(circle, var(--color-glow), transparent 70%);
+            opacity: 0.1;
+            border: none;
+        }
+        #home .geo-shape:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            bottom: -100px;
+            left: -100px;
+            background: radial-gradient(circle, var(--color-glow), transparent 70%);
+            opacity: 0.06;
+            border: none;
+        }
+        #home .geo-shape:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            top: 30%;
+            left: 5%;
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+
+        .floating-icons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-icons .icon {
+            position: absolute;
+            font-size: 40px;
+            color: var(--color-gold);
+            opacity: 0.08;
+            animation: floatIcon 12s infinite ease-in-out;
+            text-shadow: 0 0 30px var(--color-glow);
+        }
+
+        .floating-icons .icon:nth-child(1) { top: 5%; left: 5%; font-size: 45px; animation-duration: 14s; animation-delay: 0s; }
+        .floating-icons .icon:nth-child(2) { top: 15%; right: 8%; font-size: 35px; animation-duration: 10s; animation-delay: 1s; }
+        .floating-icons .icon:nth-child(3) { top: 45%; left: 2%; font-size: 50px; animation-duration: 16s; animation-delay: 2s; }
+        .floating-icons .icon:nth-child(4) { top: 60%; right: 3%; font-size: 30px; animation-duration: 11s; animation-delay: 0.5s; }
+        .floating-icons .icon:nth-child(5) { top: 80%; left: 10%; font-size: 42px; animation-duration: 13s; animation-delay: 3s; }
+        .floating-icons .icon:nth-child(6) { top: 30%; left: 50%; font-size: 38px; animation-duration: 15s; animation-delay: 1.5s; }
+        .floating-icons .icon:nth-child(7) { top: 70%; left: 60%; font-size: 48px; animation-duration: 12s; animation-delay: 2.5s; }
+        .floating-icons .icon:nth-child(8) { top: 10%; left: 75%; font-size: 32px; animation-duration: 17s; animation-delay: 0.8s; }
+        .floating-icons .icon:nth-child(9) { top: 85%; right: 20%; font-size: 44px; animation-duration: 14s; animation-delay: 4s; }
+        .floating-icons .icon:nth-child(10) { top: 50%; left: 85%; font-size: 36px; animation-duration: 11s; animation-delay: 3.5s; }
+        .floating-icons .icon:nth-child(11) { top: 20%; left: 30%; font-size: 28px; animation-duration: 18s; animation-delay: 1.2s; }
+        .floating-icons .icon:nth-child(12) { top: 90%; left: 40%; font-size: 34px; animation-duration: 13s; animation-delay: 2.8s; }
+        .floating-icons .icon:nth-child(13) { top: 35%; left: 15%; font-size: 32px; animation-duration: 15s; animation-delay: 0.3s; }
+        .floating-icons .icon:nth-child(14) { top: 75%; right: 40%; font-size: 28px; animation-duration: 18s; animation-delay: 4.5s; }
+        .floating-icons .icon:nth-child(15) { top: 55%; left: 70%; font-size: 38px; animation-duration: 12s; animation-delay: 1.8s; }
+        .floating-icons .icon:nth-child(16) { top: 12%; left: 55%; font-size: 30px; animation-duration: 16s; animation-delay: 3.2s; }
+        .floating-icons .icon:nth-child(17) { top: 65%; left: 25%; font-size: 34px; animation-duration: 14s; animation-delay: 0.7s; }
+        .floating-icons .icon:nth-child(18) { top: 40%; right: 15%; font-size: 28px; animation-duration: 19s; animation-delay: 2.1s; }
+        .floating-icons .icon:nth-child(19) { top: 25%; left: 65%; font-size: 42px; animation-duration: 16s; animation-delay: 0.5s; }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); opacity: 0.06; }
+            25% { transform: translateY(-30px) translateX(20px) rotate(15deg) scale(1.1); opacity: 0.12; }
+            50% { transform: translateY(10px) translateX(-25px) rotate(-10deg) scale(0.9); opacity: 0.08; }
+            75% { transform: translateY(-20px) translateX(15px) rotate(8deg) scale(1.05); opacity: 0.15; }
+            100% { transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); opacity: 0.06; }
+        }
+
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--color-gold);
+            box-shadow: 0 0 60px var(--color-glow);
+            margin: 0 auto 25px;
+            transition: 0.4s;
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform: scale(1.08);
+            transition: 0.4s;
+        }
+
+        .avatar:hover img {
+            transform: scale(1.15);
+        }
+
+        .avatar:hover {
+            transform: scale(1.03) rotate(3deg);
+            box-shadow: 0 0 100px var(--color-glow);
+        }
+
+        #home h1 {
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--color-heading);
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px var(--color-glow);
+            position: relative;
+            z-index: 2;
+        }
+
+        #home h1 span {
+            color: var(--color-gold);
+            text-shadow: 0 0 40px var(--color-glow);
+        }
+
+        #home .subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            color: var(--color-text);
+            margin-bottom: 5px;
+            opacity: 0.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        #home .subtitle i {
+            color: var(--color-gold);
+            margin-right: 10px;
+        }
+
+        .brand-tagline {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--color-gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            opacity: 0.7;
+            text-shadow: 0 0 20px var(--color-glow);
+            position: relative;
+            z-index: 2;
+        }
+
+        #home .intro-text {
+            max-width: 550px;
+            margin: 0 auto 35px;
+            color: var(--color-text);
+            font-size: 17px;
+            opacity: 0.7;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 44px;
+            border-radius: 60px;
+            font-weight: 700;
+            background: var(--color-gold);
+            color: var(--color-bg);
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 30px var(--color-glow);
+            font-size: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn i {
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 50px var(--color-glow);
+            background: var(--color-gold-light);
+            color: var(--color-bg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-gold);
+            box-shadow: none;
+            color: var(--color-text);
+            margin-left: 12px;
+        }
+        .btn-outline:hover {
+            background: var(--color-gold);
+            color: var(--color-bg);
+            box-shadow: 0 0 40px var(--color-glow);
+        }
+
+        .social-hero {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            position: relative;
+            z-index: 2;
+        }
+        .social-hero a {
+            color: var(--color-text);
+            font-size: 20px;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.03);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--color-border);
+        }
+        .social-hero a:hover {
+            color: var(--color-bg);
+            background: var(--color-gold);
+            border-color: var(--color-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px var(--color-glow);
+        }
+
+        /* =========================================================
+                   SECTION TITLES
+                   ========================================================= */
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: var(--color-heading);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-shadow: 0 0 20px var(--color-glow);
+        }
+
+        .section-title i {
+            color: var(--color-gold);
+            font-size: 32px;
+        }
+
+        .section-title::after {
+            content: none;
+            display: none;
+        }
+
+        /* =========================================================
+                   SUB-NAVIGATION
+                   ========================================================= */
+        .sub-nav {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .sub-nav a {
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            transition: 0.3s ease;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .sub-nav a:hover,
+        .sub-nav a.active {
+            background: var(--color-gold);
+            color: var(--color-bg);
+            border-color: var(--color-gold);
+            box-shadow: 0 0 30px var(--color-glow);
+        }
+
+        .sub-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .sub-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+                   EDUCATION > SKILLS - Part 1 & Part 2 with Background
+                   ========================================================= */
+        #sub-skills {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        /* Background Image for BOTH Parts */
+        #sub-skills::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 550px;
+            height: 550px;
+            transform: translate(-50%, -50%) scale(0.85);
+            background-image: url('images/globle.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.10;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 0 60px rgba(212, 175, 55, 0.05));
+            animation: zoomGlobe 8s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        @keyframes zoomGlobe {
+            0% {
+                transform: translate(-50%, -50%) scale(0.75);
+                opacity: 0.08;
+            }
+            50% {
+                opacity: 0.14;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.10;
+            }
+        }
+
+        /* =========================================================
+                   SKILLS - PART 1: Technical Skills (Circles with Grid)
+                   ========================================================= */
+        .skills-part1 {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 40px;
+        }
+
+        .skills-part1 .section-subtitle {
+            color: var(--color-heading);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 15px var(--color-glow);
+        }
+
+        .skills-part1 .section-subtitle i {
+            color: var(--color-gold);
+            font-size: 22px;
+        }
+
+        .skills-part1 .skills-badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 20px;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .skill-badge {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--color-card);
+            border: 1.5px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 11px;
+            color: var(--color-text);
+            text-align: center;
+            padding: 0 5px;
+            animation: bulbPulse 5.5s ease-in-out infinite;
+            opacity: 0.9;
+            flex-shrink: 0;
+            position: relative;
+            transition: none;
+            will-change: transform, opacity, border-color;
+            cursor: default;
+        }
+
+        .skill-badge i {
+            font-size: 28px;
+            color: var(--color-gold);
+            transition: 0.3s ease;
+            margin-bottom: 2px;
+            pointer-events: none;
+        }
+
+        .skill-badge .skill-icon-img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            margin-bottom: 2px;
+            pointer-events: none;
+        }
+
+        .skill-badge .skill-name {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--color-text);
+            opacity: 0.8;
+            transition: 0.3s ease;
+            pointer-events: none;
+        }
+
+        .skill-badge:hover {
+            transform: none !important;
+            border-color: var(--color-border) !important;
+            background: var(--color-card) !important;
+            box-shadow: none !important;
+        }
+        .skill-badge:hover i {
+            color: var(--color-gold) !important;
+            text-shadow: none !important;
+        }
+        .skill-badge:hover .skill-name {
+            color: var(--color-text) !important;
+            opacity: 0.8 !important;
+        }
+
+        /* Delete Button for Part 1 */
+        .skill-badge .delete-skill {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(255, 50, 50, 0.9);
+            color: #fff;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: all 0.25s ease;
+            box-shadow: 0 0 20px rgba(255, 50, 50, 0.3);
+            z-index: 10;
+            line-height: 1;
+        }
+
+        .skill-badge:hover .delete-skill {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .skill-badge .delete-skill:hover {
+            background: #ff1a1a;
+            transform: scale(1.15);
+            box-shadow: 0 0 30px rgba(255, 50, 50, 0.5);
+        }
+
+        @keyframes bulbPulse {
+            0% {
+                border-color: var(--color-border);
+                box-shadow: none;
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            20% {
+                border-color: var(--color-gold);
+                box-shadow: 0 0 30px rgba(212, 175, 55, 0.35), 
+                            inset 0 0 20px rgba(212, 175, 55, 0.08);
+                transform: scale(1.06);
+                opacity: 1;
+            }
+            40% {
+                border-color: var(--color-border);
+                box-shadow: none;
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            100% {
+                border-color: var(--color-border);
+                box-shadow: none;
+                transform: scale(1);
+                opacity: 0.6;
+            }
+        }
+
+        /* =========================================================
+                   SKILLS - PART 2: Soft Skills (Hover Buttons Style)
+                   ========================================================= */
+        .skills-part2 {
+            position: relative;
+            z-index: 1;
+            margin-top: 20px;
+            padding-top: 30px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .skills-part2 .section-subtitle {
+            color: var(--color-heading);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 15px var(--color-glow);
+        }
+
+        .skills-part2 .section-subtitle i {
+            color: var(--color-soft);
+            font-size: 22px;
+        }
+
+        .soft-skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .soft-skill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--color-text);
+            border: 1.5px solid var(--color-border);
+            background: var(--color-card);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .soft-skill-btn i {
+            font-size: 18px;
+            color: var(--color-soft);
+            transition: 0.3s ease;
+        }
+
+        .soft-skill-btn:hover {
+            border-color: var(--color-soft);
+            box-shadow: 0 0 40px var(--color-soft-glow), inset 0 0 20px rgba(56, 189, 248, 0.05);
+            transform: translateY(-3px);
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .soft-skill-btn:hover i {
+            color: var(--color-soft);
+            text-shadow: 0 0 20px var(--color-soft-glow);
+        }
+
+        /* =========================================================
+                   ADD SKILL BUTTON (Part 1 only)
+                   ========================================================= */
+        .btn-add-skill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 15px;
+            background: transparent;
+            color: var(--color-text);
+            border: 1.5px solid var(--color-border);
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-top: 20px;
+            box-shadow: none;
+        }
+
+        .btn-add-skill i {
+            color: var(--color-gold);
+            font-size: 18px;
+            transition: 0.3s ease;
+        }
+
+        .btn-add-skill:hover {
+            background: var(--color-gold);
+            color: var(--color-bg);
+            border-color: var(--color-gold);
+            box-shadow: 0 0 30px var(--color-glow);
+        }
+        .btn-add-skill:hover i {
+            color: var(--color-bg);
+        }
+
+        .skill-controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        /* =========================================================
+                   CARDS
+                   ========================================================= */
+        .card {
+            background: var(--color-card);
+            padding: 32px;
+            border-radius: 24px;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-heavy);
+            transition: 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--color-gold);
+            box-shadow: 0 30px 80px var(--color-glow);
+        }
+
+        .card h3 {
+            color: var(--color-heading);
+            font-size: 22px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 15px var(--color-glow);
+        }
+
+        .card h3 i {
+            color: var(--color-gold);
+        }
+
+        .card p,
+        .card li {
+            color: var(--color-text);
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .card ul li i {
+            color: var(--color-gold);
+            font-size: 14px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* =========================================================
+                   EXPERIENCE
+                   ========================================================= */
+        .exp-item {
+            background: var(--color-card);
+            padding: 24px 30px;
+            border-radius: 20px;
+            border-left: 6px solid var(--color-gold);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-heavy);
+            transition: 0.3s;
+            border: 1px solid var(--color-border);
+            border-left-width: 6px;
+        }
+        .exp-item:hover {
+            transform: translateX(8px);
+            border-color: var(--color-gold);
+            box-shadow: 0 30px 80px var(--color-glow);
+        }
+        .exp-item h3 {
+            color: var(--color-heading);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 15px var(--color-glow);
+        }
+        .exp-item h3 i {
+            color: var(--color-gold);
+        }
+        .exp-item .meta {
+            color: var(--color-muted);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+        .exp-item p {
+            color: var(--color-text);
+        }
+
+        /* =========================================================
+                   PROJECTS - Horizontal Scroll
+                   ========================================================= */
+        .projects-wrapper {
+            position: relative;
+            overflow-x: auto;
+            padding: 10px 0 30px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .projects-wrapper::-webkit-scrollbar {
+            height: 6px;
+        }
+        .projects-wrapper::-webkit-scrollbar-track {
+            background: var(--color-card);
+            border-radius: 10px;
+        }
+        .projects-wrapper::-webkit-scrollbar-thumb {
+            background: var(--color-gold);
+            border-radius: 10px;
+        }
+
+        .projects-horizontal {
+            display: flex;
+            gap: 30px;
+            min-width: max-content;
+        }
+
+        .project-card {
+            background: var(--color-card);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            transition: 0.4s ease;
+            box-shadow: var(--shadow-heavy);
+            width: 320px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-gold);
+            box-shadow: 0 30px 80px var(--color-glow);
+        }
+
+        .project-card .card-body {
+            padding: 28px;
+        }
+
+        .project-card .card-body h3 {
+            color: var(--color-heading);
+            font-size: 20px;
+            margin-bottom: 4px;
+            text-shadow: 0 0 15px var(--color-glow);
+        }
+
+        .project-card .card-body .tools {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.12);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-gold);
+            margin: 10px 0 12px;
+            border: 1px solid var(--color-border);
+        }
+
+        .project-card .card-body p {
+            color: var(--color-text);
+            font-size: 15px;
+        }
+
+        .project-card .card-body a {
+            color: var(--color-gold);
+            font-weight: 600;
+            margin-right: 18px;
+            font-size: 14px;
+        }
+        .project-card .card-body a:hover {
+            color: var(--color-heading);
+            text-decoration: underline;
+        }
+
+        .project-demo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* =========================================================
+                   CERTIFICATES - Horizontal Cards
+                   ========================================================= */
+        .certificates-wrapper {
+            position: relative;
+            overflow-x: auto;
+            padding: 14px 4px 32px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .certificates-wrapper::-webkit-scrollbar {
+            height: 7px;
+        }
+
+        .certificates-wrapper::-webkit-scrollbar-track {
+            background: var(--color-card);
+            border-radius: 10px;
+        }
+
+        .certificates-wrapper::-webkit-scrollbar-thumb {
+            background: linear-gradient(90deg, var(--color-soft), var(--color-gold-light));
+            border-radius: 10px;
+        }
+
+        .certificates-horizontal {
+            display: flex;
+            gap: 30px;
+            min-width: max-content;
+        }
+
+        .certificate-card {
+            width: 340px;
+            min-height: 350px;
+            flex-shrink: 0;
+            position: relative;
+            overflow: visible;
+            border-radius: 24px;
+            background: linear-gradient(145deg, #181818, #101010);
+            border: 1px solid var(--cert-accent-border);
+            box-shadow: var(--shadow-heavy);
+            transition: box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .certificate-card:nth-child(1) {
+            --cert-accent: #e8c84a;
+            --cert-accent-soft: rgba(232, 200, 74, 0.16);
+            --cert-accent-border: rgba(232, 200, 74, 0.28);
+        }
+
+        .certificate-card:nth-child(2) {
+            --cert-accent: #56d6c9;
+            --cert-accent-soft: rgba(86, 214, 201, 0.15);
+            --cert-accent-border: rgba(86, 214, 201, 0.28);
+        }
+
+        .certificate-card:nth-child(3) {
+            --cert-accent: #b98cff;
+            --cert-accent-soft: rgba(185, 140, 255, 0.15);
+            --cert-accent-border: rgba(185, 140, 255, 0.28);
+        }
+
+        .certificate-card:nth-child(4) {
+            --cert-accent: #ff8f70;
+            --cert-accent-soft: rgba(255, 143, 112, 0.15);
+            --cert-accent-border: rgba(255, 143, 112, 0.28);
+        }
+
+        .certificate-card:hover {
+            border-color: var(--cert-accent);
+            box-shadow: 0 24px 65px var(--cert-accent-soft);
+        }
+
+        .certificate-graphic {
+            height: 175px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: visible;
+            z-index: 1;
+            background:
+                radial-gradient(circle at center, var(--cert-accent-soft), transparent 45%),
+                linear-gradient(135deg, #101010, #1d1d1d);
+            border-bottom: 1px solid var(--cert-accent-border);
+            transition: transform 0.5s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s ease;
+            transform-origin: center;
+        }
+
+        .certificate-graphic::before,
+        .certificate-graphic::after {
+            content: "";
+            position: absolute;
+            border: 1px solid var(--cert-accent-border);
+            transform: rotate(45deg);
+            transition: transform 0.5s ease, border-color 0.5s ease;
+        }
+
+        .certificate-graphic::before {
+            width: 150px;
+            height: 150px;
+        }
+
+        .certificate-graphic::after {
+            width: 105px;
+            height: 105px;
+            opacity: 0.85;
+        }
+
+        .certificate-graphic i {
+            position: relative;
+            z-index: 2;
+            font-size: 64px;
+            color: var(--cert-accent);
+            text-shadow: 0 0 35px var(--cert-accent-soft);
+            transition: transform 0.5s cubic-bezier(.2,.8,.2,1), color 0.4s ease, text-shadow 0.4s ease;
+        }
+
+        /* Only the certificate image/graphic zooms on hover */
+        .certificate-card:hover .certificate-graphic {
+            transform: scale(1.18);
+            box-shadow: 0 18px 45px var(--cert-accent-soft);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .certificate-card:hover .certificate-graphic i {
+            transform: scale(1.42) rotate(-5deg);
+            color: var(--cert-accent);
+            text-shadow: 0 0 65px var(--cert-accent-soft);
+        }
+
+        .certificate-card:hover .certificate-graphic::before {
+            transform: rotate(45deg) scale(1.12);
+        }
+
+        .certificate-card:hover .certificate-graphic::after {
+            transform: rotate(45deg) scale(1.15);
+        }
+
+        .certificate-body {
+            padding: 24px 26px 26px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .certificate-body h3 {
+            color: var(--color-heading);
+            font-size: 19px;
+            margin-bottom: 8px;
+            line-height: 1.35;
+            text-shadow: 0 0 15px rgba(232, 200, 74, 0.18);
+        }
+
+        .certificate-body .issuer {
+            color: var(--cert-accent);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .certificate-body .certificate-date {
+            color: var(--color-muted);
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .certificate-body .credential {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 30px;
+            background: var(--cert-accent-soft);
+            border: 1px solid var(--cert-accent-border);
+            color: var(--color-text);
+            font-size: 12px;
+        }
+
+        .certificate-body .credential i {
+            color: var(--cert-accent);
+        }
+
+        .certificate-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        .btn-add-certificate {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 34px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 15px;
+            background: transparent;
+            color: var(--color-text);
+            border: 1.5px solid rgba(56, 189, 248, 0.35);
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn-add-certificate i {
+            color: var(--color-soft);
+        }
+
+        .btn-add-certificate:hover {
+            background: var(--color-soft);
+            color: var(--color-bg);
+            border-color: var(--color-soft);
+            box-shadow: 0 0 35px var(--color-soft-glow);
+            transform: translateY(-3px);
+        }
+
+        .btn-add-certificate:hover i {
+            color: var(--color-bg);
+        }
+
+        .delete-certificate {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 107, 107, 0.35);
+            background: rgba(255, 0, 0, 0.12);
+            color: #ff8a8a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: 0.25s ease;
+            z-index: 100;
+            pointer-events: auto;
+        }
+
+        .certificate-card:hover .delete-certificate {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .delete-certificate:hover {
+            background: #ff6b6b;
+            color: var(--color-bg);
+            transform: scale(1.12);
+            box-shadow: 0 0 18px rgba(255, 107, 107, 0.35);
+        }
+
+                .project-placeholder {
+            background: #151515;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-muted);
+            font-size: 40px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .project-image-wrap {
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+            background: #151515;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .delete-project {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 0, 0, 0.15);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s ease;
+            z-index: 5;
+        }
+
+        .delete-project:hover {
+            background: #ff6b6b;
+            color: var(--color-bg);
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .project-controls {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 16px;
+            background: var(--color-gold);
+            color: var(--color-bg);
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 8px 30px var(--color-glow);
+        }
+
+        .btn-add:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 50px var(--color-glow);
+            background: var(--color-gold-light);
+        }
+
+        .btn-add i {
+            font-size: 18px;
+        }
+
+        /* =========================================================
+                   CV & CONTACT
+                   ========================================================= */
+        .cv-box {
+            background: var(--color-card);
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .cv-box h3 {
+            color: var(--color-heading);
+            font-size: 28px;
+            text-shadow: 0 0 20px var(--color-glow);
+        }
+
+        .cv-box .btn {
+            background: var(--color-gold);
+            color: var(--color-bg);
+        }
+        .cv-box .btn:hover {
+            background: var(--color-gold-light);
+            color: var(--color-bg);
+            box-shadow: 0 0 50px var(--color-glow);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .contact-links a {
+            background: var(--color-card);
+            padding: 16px 34px;
+            border-radius: 60px;
+            border: 1px solid var(--color-border);
+            font-weight: 600;
+            color: var(--color-text);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .contact-links a i {
+            font-size: 22px;
+            color: var(--color-gold);
+        }
+
+        .contact-links a:hover {
+            background: var(--color-gold);
+            color: var(--color-bg);
+            border-color: var(--color-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 0 40px var(--color-glow);
+        }
+        .contact-links a:hover i {
+            color: var(--color-bg);
+        }
+
+        .contact-email {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--color-heading);
+            text-shadow: 0 0 15px var(--color-glow);
+            word-break: break-word;
+        }
+
+        /* =========================================================
+                   FOOTER
+                   ========================================================= */
+        footer {
+            background: #0A0A0A;
+            color: var(--color-muted);
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid var(--color-border);
+            font-size: 14px;
+        }
+        footer i {
+            color: var(--color-gold);
+        }
+
+        #scrollTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--color-gold);
+            color: var(--color-bg);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 10px 30px var(--color-glow);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 999;
+        }
+
+        #scrollTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #scrollTop:hover {
+            background: var(--color-heading);
+            color: var(--color-gold);
+            transform: scale(1.1);
+            box-shadow: 0 0 50px var(--color-glow);
+        }
+
+        /* =========================================================
+                   RESPONSIVE
+                   ========================================================= */
+        @media screen and (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: var(--color-bg);
+                position: absolute;
+                top: 72px;
+                left: 0;
+                padding: 25px;
+                gap: 6px;
+                border-bottom: none;
+                box-shadow: var(--shadow-heavy);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links a {
+                text-align: center;
+                padding: 14px;
+                border-radius: 12px;
+                justify-content: center;
+                border-bottom: none;
+            }
+
+            #home h1 {
+                font-size: 34px;
+            }
+            #home .subtitle {
+                font-size: 17px;
+            }
+            .avatar {
+                width: 140px;
+                height: 140px;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-links {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .cv-box {
+                padding: 30px;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 12px;
+            }
+            .floating-icons .icon {
+                opacity: 0.04;
+                font-size: 25px !important;
+            }
+            .project-card {
+                width: 280px;
+            }
+
+            .certificate-card {
+                width: 290px;
+                min-height: 330px;
+            }
+
+            .certificate-graphic {
+                height: 150px;
+            }
+            .contact-email {
+                font-size: 17px;
+            }
+            .page-section {
+                padding: 80px 0 60px;
+            }
+            #sub-skills::before {
+                width: 400px;
+                height: 400px;
+            }
+            .skills-part1 .skills-badges {
+                grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+                gap: 15px;
+                padding: 5px;
+            }
+            .skill-badge {
+                width: 80px;
+                height: 80px;
+            }
+            .skill-badge i {
+                font-size: 22px;
+            }
+            .skill-badge .skill-name {
+                font-size: 8px;
+            }
+            .skill-badge .delete-skill {
+                width: 22px;
+                height: 22px;
+                font-size: 12px;
+                top: -6px;
+                right: -6px;
+            }
+            .soft-skill-btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .skills-part1 .skills-badges {
+                grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+                gap: 10px;
+            }
+            .skill-badge {
+                width: 65px;
+                height: 65px;
+            }
+            .skill-badge i {
+                font-size: 18px;
+            }
+            .skill-badge .skill-name {
+                font-size: 7px;
+            }
+            .skill-badge .delete-skill {
+                width: 20px;
+                height: 20px;
+                font-size: 10px;
+                top: -5px;
+                right: -5px;
+            }
+            .soft-skill-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+                gap: 6px;
+            }
+            .soft-skill-btn i {
+                font-size: 14px;
+            }
+            #home h1 {
+                font-size: 28px;
+            }
+            .card {
+                padding: 20px;
+            }
+            .avatar {
+                width: 120px;
+                height: 120px;
+            }
+            .floating-icons .icon {
+                opacity: 0.03;
+                font-size: 20px !important;
+            }
+            .project-card {
+                width: 260px;
+            }
+
+            .certificate-card {
+                width: 260px;
+                min-height: 315px;
+            }
+
+            .certificate-graphic {
+                height: 135px;
+            }
+
+            .certificate-body {
+                padding: 20px;
+            }
+
+            .certificate-body h3 {
+                font-size: 17px;
+            }
+            .contact-email {
+                font-size: 14px;
+            }
+            #sub-skills::before {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        /* =========================================================
+           FULL-PAGE AMBIENT GRAPHICAL BACKGROUND
+           ========================================================= */
+        body {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(111, 76, 255, 0.10), transparent 28%),
+                radial-gradient(circle at 82% 24%, rgba(0, 210, 255, 0.07), transparent 25%),
+                radial-gradient(circle at 65% 82%, rgba(255, 80, 180, 0.06), transparent 28%),
+                #08080d;
+        }
+
+        #ambient-background {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0.72;
+        }
+
+        #ambient-background::before {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+            background-size: 70px 70px;
+            transform: perspective(900px) rotateX(58deg) translateY(10%);
+            transform-origin: center;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 72%, transparent 100%);
+            animation: gridDrift 24s linear infinite;
+        }
+
+        #ambient-background::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 35%, rgba(139, 92, 246, 0.055), transparent 22%),
+                radial-gradient(circle at 78% 58%, rgba(34, 211, 238, 0.045), transparent 20%);
+        }
+
+        .ambient-orb {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.12;
+            mix-blend-mode: screen;
+            animation: ambientFloat 18s ease-in-out infinite;
+        }
+
+        .ambient-orb.one {
+            top: -120px;
+            left: -90px;
+            background: #7c3aed;
+        }
+
+        .ambient-orb.two {
+            top: 24%;
+            right: -150px;
+            background: #06b6d4;
+            animation-delay: -6s;
+        }
+
+        .ambient-orb.three {
+            bottom: -170px;
+            left: 28%;
+            background: #ec4899;
+            animation-delay: -11s;
+        }
+
+        .ambient-orb.four {
+            bottom: 20%;
+            right: 25%;
+            width: 240px;
+            height: 240px;
+            background: #f59e0b;
+            opacity: 0.055;
+            animation-delay: -15s;
+        }
+
+        @keyframes ambientFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            33% { transform: translate3d(45px, -25px, 0) scale(1.08); }
+            66% { transform: translate3d(-30px, 35px, 0) scale(0.94); }
+        }
+
+        @keyframes gridDrift {
+            from { transform: perspective(900px) rotateX(58deg) translate3d(0, 0, 0); }
+            to { transform: perspective(900px) rotateX(58deg) translate3d(-70px, 70px, 0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #ambient-background *,
+            #ambient-background::before,
+            .floating-icons .icon {
+                animation: none !important;
+            }
+        }
+
+
+        /* Continuous-page spacing: no divider lines between sections */
+        #education,
+        #projects,
+        #about {
+            background: transparent !important;
+        }
+
+        #education .container,
+        #projects .container,
+        #about .container {
+            padding-top: 10px;
+        }
+
+        footer {
+            position: relative;
+            z-index: 2;
+            border-top: none !important;
+            background: rgba(8, 8, 13, 0.72) !important;
+        }
+
+
+        /* =========================================================
+           NAVIGATION + PAGE-WIDE ICON ANIMATION
+           ========================================================= */
+        nav,
+        .navbar,
+        header nav {
+            border-radius: 50px !important;
+            overflow: visible !important;
+        }
+
+        .nav-container,
+        .navbar-container {
+            border-radius: 50px !important;
+        }
+
+        .floating-icons {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-icons .icon {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.10);
+            background: rgba(255, 255, 255, 0.018);
+            color: rgba(212, 175, 55, 0.22);
+            font-size: 15px;
+            filter: blur(0.1px);
+            opacity: 0.42;
+            animation: iconFloat 14s ease-in-out infinite;
+        }
+
+        .floating-icons .i1 { left: 8%; top: 18%; animation-delay: -2s; }
+        .floating-icons .i2 { left: 24%; top: 42%; animation-delay: -7s; }
+        .floating-icons .i3 { left: 42%; top: 16%; animation-delay: -10s; }
+        .floating-icons .i4 { right: 20%; top: 31%; animation-delay: -4s; }
+        .floating-icons .i5 { right: 7%; top: 58%; animation-delay: -8s; }
+        .floating-icons .i6 { left: 13%; bottom: 17%; animation-delay: -12s; }
+        .floating-icons .i7 { left: 51%; bottom: 13%; animation-delay: -5s; }
+        .floating-icons .i8 { right: 34%; bottom: 27%; animation-delay: -9s; }
+        .floating-icons .i9 { right: 11%; bottom: 10%; animation-delay: -1s; }
+
+        @keyframes iconFloat {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate3d(10px, -14px, 0) rotate(5deg);
+            }
+            50% {
+                transform: translate3d(-8px, 8px, 0) rotate(-4deg);
+            }
+            75% {
+                transform: translate3d(14px, 4px, 0) rotate(3deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .floating-icons .icon {
+                width: 28px;
+                height: 28px;
+                border-radius: 10px;
+                font-size: 12px;
+                opacity: 0.28;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .floating-icons .icon {
+                animation: none !important;
+            }
+        }
+
+
+        /* Navigation: 20px top breathing room */
+        nav,
+        .navbar,
+        header nav {
+            top: 10px !important;
+            margin-top: 10px !important;
+        }
+
+        /* Make the animated icons clearly visible/glowing */
+        .floating-icons .icon {
+            color: rgba(255, 214, 70, 0.72) !important;
+            border-color: rgba(255, 214, 70, 0.22) !important;
+            background: rgba(255, 214, 70, 0.035) !important;
+            opacity: 0.82 !important;
+            text-shadow:
+                0 0 7px rgba(255, 214, 70, 0.65),
+                0 0 18px rgba(255, 190, 40, 0.30);
+            box-shadow:
+                0 0 10px rgba(255, 200, 50, 0.08),
+                inset 0 0 10px rgba(255, 200, 50, 0.035);
+        }
+
+        .floating-icons .icon:nth-child(3n) {
+            color: rgba(90, 210, 255, 0.62) !important;
+            text-shadow:
+                0 0 8px rgba(90, 210, 255, 0.55),
+                0 0 18px rgba(90, 210, 255, 0.25);
+        }
+
+        .floating-icons .icon:nth-child(4n) {
+            color: rgba(220, 110, 255, 0.62) !important;
+            text-shadow:
+                0 0 8px rgba(220, 110, 255, 0.55),
+                0 0 18px rgba(220, 110, 255, 0.25);
+        }
+
+        @keyframes iconGlow {
+            0%, 100% {
+                filter: brightness(0.9);
+            }
+            50% {
+                filter: brightness(1.45);
+            }
+        }
+
+        .floating-icons .icon {
+            animation:
+                iconFloat 14s ease-in-out infinite,
+                iconGlow 3.8s ease-in-out infinite;
+        }
+
+    
+        .cv-buttons {
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:15px;
+            flex-wrap:wrap;
+            margin-top:25px;
+        }
+        .cv-buttons .btn { min-width:150px; text-align:center; }
+        @media screen and (max-width:480px) {
+            .cv-buttons { flex-direction:column; }
+            .cv-buttons .btn { width:100%; }
+        }
+        /* =========================================================
+           SOFT SKILLS + EXPERIENCE MANAGEMENT
+           ========================================================= */
+        .soft-skill-controls,
+        .experience-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .soft-skill-btn {
+            position: relative;
+        }
+
+        .soft-skill-delete,
+        .experience-delete,
+        .experience-edit {
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.14);
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: .25s ease;
+            z-index: 3;
+        }
+
+        .soft-skill-delete {
+            top: -9px;
+            right: -9px;
+            background: rgba(180,35,35,.92);
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .soft-skill-delete:hover {
+            transform: scale(1.12);
+            box-shadow: 0 0 16px rgba(255,70,70,.35);
+        }
+
+        .experience-actions {
+            display: flex;
+            gap: 8px;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+        }
+
+        .experience-item-managed {
+            position: relative;
+            padding-right: 105px;
+        }
+
+        .experience-edit {
+            position: static;
+            background: rgba(212,175,55,.12);
+            color: var(--color-gold);
+        }
+
+        .experience-delete {
+            position: static;
+            background: rgba(180,35,35,.12);
+            color: #ff7777;
+        }
+
+        .experience-edit:hover,
+        .experience-delete:hover {
+            transform: scale(1.08);
+        }
+
+        .management-add-btn {
+            border: 1px solid rgba(212,175,55,.45);
+            background: rgba(212,175,55,.08);
+            color: var(--color-gold);
+            padding: 11px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .management-add-btn:hover {
+            background: rgba(212,175,55,.16);
+            box-shadow: 0 0 22px rgba(212,175,55,.18);
+            transform: translateY(-2px);
+        }
+
+        @media screen and (max-width: 600px) {
+            .experience-item-managed {
+                padding-right: 20px;
+                padding-top: 58px;
+            }
+            .experience-actions {
+                top: 15px;
+                left: 16px;
+                right: auto;
+            }
+        }
+
+
+.manage-modal{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:99999;padding:20px}.manage-modal.show{display:flex}.manage-dialog{width:min(520px,100%);background:#111;border:1px solid rgba(212,175,55,.3);border-radius:26px;box-shadow:0 24px 80px rgba(0,0,0,.65);padding:28px}.manage-dialog h3{margin:0 0 8px;color:#fff}.manage-step-label{font-size:12px;color:#aaa;margin-bottom:18px}.manage-field-label{display:block;color:#ddd;font-weight:700;margin-bottom:8px}.manage-field{width:100%;box-sizing:border-box;padding:13px 15px;border-radius:13px;border:1px solid #333;background:#191919;color:#fff;outline:none;font:inherit}.manage-field:focus{border-color:#d4af37}.manage-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.manage-actions-right{display:flex;gap:10px;margin-left:auto}.manage-btn{border:1px solid #333;background:#191919;color:#fff;padding:11px 20px;border-radius:12px;cursor:pointer;font-weight:700}.manage-btn:hover{border-color:#d4af37;color:#d4af37}.manage-btn.primary{background:#d4af37;border-color:#d4af37;color:#111}.manage-btn.primary:hover{color:#111}.project-edit,.certificate-edit{position:absolute;top:10px;right:52px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.1);color:#d4af37;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transform:scale(.8);transition:.25s;z-index:100}.certificate-card:hover .certificate-edit,.project-card:hover .project-edit{opacity:1;transform:scale(1)}.project-edit:hover,.certificate-edit:hover{background:#d4af37;color:#111}
+
+/* =========================================================
+   PUBLIC / ADMIN ACCESS CONTROL
+   Management controls are hidden until Admin Login succeeds.
+   ========================================================= */
+.admin-only{display:none !important}
+body.admin-mode .admin-only{display:inline-flex !important}
+body.admin-mode .experience-actions.admin-only{display:flex !important}
+body.admin-mode .project-edit.admin-only,
+body.admin-mode .certificate-edit.admin-only,
+body.admin-mode .delete-project.admin-only,
+body.admin-mode .delete-certificate.admin-only,
+body.admin-mode .delete-skill.admin-only,
+body.admin-mode .soft-skill-delete.admin-only,
+body.admin-mode .technical-skill-edit.admin-only{display:flex !important}
+
+.admin-login-btn{
+    border:1px solid rgba(212,175,55,.35);
+    background:rgba(212,175,55,.06);
+    color:#aaa;
+    padding:8px 14px;
+    border-radius:12px;
+    cursor:pointer;
+    font:inherit;
+    font-weight:700;
+    transition:.2s;
+}
+.admin-login-btn:hover{color:#d4af37;border-color:#d4af37}
+.admin-login-text{
+    color:rgba(255,255,255,.42);
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    transition:color .2s ease, opacity .2s ease;
+    opacity:.7;
+}
+.admin-login-text:hover{
+    color:#d4af37;
+    opacity:1;
+    text-decoration:underline;
+}
+
+.admin-status{
+    display:none;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+    justify-content:center;
+    font-size:12px;
+    color:#aaa;
+}
+body.admin-mode .admin-status{display:flex}
+.admin-status strong{color:#d4af37}
+
+.admin-overlay{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,.78);
+    backdrop-filter:blur(10px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100000;
+    padding:20px;
+}
+.admin-overlay.show{display:flex}
+.admin-panel-box{
+    width:min(560px,100%);
+    background:#111;
+    border:1px solid rgba(212,175,55,.28);
+    border-radius:24px;
+    box-shadow:0 30px 100px rgba(0,0,0,.75);
+    padding:28px;
+}
+.admin-panel-box h3{color:#fff;margin:0 0 6px}
+.admin-panel-box p{color:#999;font-size:13px;margin-bottom:20px}
+.admin-panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.admin-panel-action{
+    border:1px solid #333;background:#191919;color:#eee;
+    padding:14px;border-radius:13px;cursor:pointer;text-align:left;
+    font-weight:700;transition:.2s;
+}
+.admin-panel-action:hover{border-color:#d4af37;color:#d4af37;transform:translateY(-1px)}
+.admin-panel-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.admin-close,.admin-logout{
+    border:1px solid #333;background:#191919;color:#ddd;
+    padding:10px 16px;border-radius:11px;cursor:pointer;font-weight:700
+}
+.admin-logout{border-color:rgba(255,100,100,.25);color:#ff9999}
+.admin-input{
+    width:100%;box-sizing:border-box;padding:13px 14px;margin-top:7px;
+    border-radius:12px;border:1px solid #333;background:#191919;color:#fff;
+    outline:none;font:inherit;
+}
+.admin-input:focus{border-color:#d4af37}
+.admin-label{display:block;color:#ddd;font-weight:700;font-size:13px;margin-top:13px}
+.admin-error{display:none;color:#ff8b8b;font-size:12px;margin-top:10px}
+.admin-error.show{display:block}
+@media(max-width:600px){.admin-panel-grid{grid-template-columns:1fr}}
+
+
+.skill-management-actions{display:none;position:absolute;top:6px;right:6px;gap:4px;z-index:4}
+body.admin-mode .skill-management-actions{display:flex !important}
+.technical-skill-edit,.delete-skill,.soft-skill-edit,.soft-skill-delete{
+    width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.12);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:rgba(0,0,0,.65);font-size:10px;
+}
+.technical-skill-edit,.soft-skill-edit{color:#d4af37}
+.delete-skill,.soft-skill-delete{color:#ff7777}
+
+</style>
+</head>
+<body>
+    <!-- Subtle animated icons across the whole page -->
+    <div class="floating-icons" aria-hidden="true">
+        <span class="icon i1">✦</span>
+        <span class="icon i2">◇</span>
+        <span class="icon i3">✧</span>
+        <span class="icon i4">⌁</span>
+        <span class="icon i5">◌</span>
+        <span class="icon i6">✦</span>
+        <span class="icon i7">◇</span>
+        <span class="icon i8">✧</span>
+        <span class="icon i9">⌁</span>
+    </div>
+
+    <!-- Subtle animated graphical background -->
+    <div id="ambient-background" aria-hidden="true">
+        <span class="ambient-orb one"></span>
+        <span class="ambient-orb two"></span>
+        <span class="ambient-orb three"></span>
+        <span class="ambient-orb four"></span>
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- NAVIGATION -->
+    <!-- ========================================================= -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><span>MY</span>Nexus<span>.</span></div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                <li><a href="#projects"><i class="fas fa-project-diagram"></i> Projects</a></li>
+                <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- HOME SECTION -->
+    <!-- ========================================================= -->
+    <section id="home" class="page-section">
+        <div class="geo-shape"></div>
+        <div class="geo-shape"></div>
+        <div class="geo-shape"></div>
+
+        <div class="floating-icons">
+            <i class="fab fa-java icon"></i>
+            <i class="fab fa-python icon"></i>
+            <i class="fab fa-github icon"></i>
+            <i class="fab fa-linkedin-in icon"></i>
+            <i class="fab fa-whatsapp icon"></i>
+            <i class="fas fa-brain icon"></i>
+            <i class="fas fa-cloud icon"></i>
+            <i class="fas fa-robot icon"></i>
+            <i class="fab fa-docker icon"></i>
+            <i class="fas fa-code icon"></i>
+            <i class="fas fa-database icon"></i>
+            <i class="fas fa-server icon"></i>
+            <i class="fab fa-google icon"></i>
+            <i class="fab fa-aws icon"></i>
+            <i class="fab fa-microsoft icon"></i>
+            <i class="fas fa-microchip icon"></i>
+            <i class="fas fa-network-wired icon"></i>
+            <i class="fas fa-chart-line icon"></i>
+            <i class="fab fa-linux icon"></i>
+        </div>
+
+        <div class="container" style="position:relative; z-index:2;">
+            <div class="avatar">
+                <img src="images/profile.jpg" alt="Dilini Priyadarshani - Profile Photo" />
+            </div>
+
+            <div class="brand-tagline">✦ The Nexus of Code &amp; Design ✦</div>
+
+            <h1>I'm <span>Dilini Priyadarshani</span></h1>
+            <p class="subtitle"><i class="fas fa-crown"></i> BICT Undergraduate</p>
+            <p class="intro-text">
+                Where ideas connect. Crafting premium, high-performance digital experiences with a touch of gold.
+            </p>
+            <div>
+                <a href="#projects" class="btn"><i class="fas fa-arrow-right"></i> Explore Work</a>
+                <a href="#about" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact</a>
+            </div>
+
+            <div class="social-hero">
+                <a href="https://www.linkedin.com/in/dilini-priyadarshani-a7718b293" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/DiliniPriyadarshani" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+                <a href="https://x.com/dilinisgd" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- EDUCATION SECTION -->
+    <!-- ========================================================= -->
+    <section id="education" class="page-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+
+            <div class="sub-nav" id="eduSubNav">
+                <a href="#" class="active" data-sub="skills">Skills</a>
+                <a href="#" data-sub="experience">Experience</a>
+                <a href="#" data-sub="certificates">Certificates</a>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- SKILLS SUB-TAB - Part 1 & Part 2 -->
+            <!-- ========================================================= -->
+            <div class="sub-content active" id="sub-skills">
+
+                <!-- PART 1: Technical Skills (Circles) -->
+                <div class="skills-part1">
+                    <div class="section-subtitle">
+                        <i class="fas fa-code"></i> Technical Skills
+                    </div>
+                    <div class="skills-badges" id="skillsContainer">
+                        <!-- Technical Skills rendered by JavaScript -->
+                    </div>
+                    <div class="skill-controls">
+                        <button class="btn-add-skill admin-only" id="addSkillBtn">
+                            <i class="fas fa-plus"></i> Add Technical Skill
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PART 2: Soft Skills (Hover Buttons) -->
+                <div class="skills-part2">
+                    <div class="section-subtitle">
+                        <i class="fas fa-handshake"></i> Soft Skills
+                    </div>
+                    <div class="soft-skills-container" id="softSkillsContainer">
+                        <!-- Soft Skills rendered by JavaScript -->
+                    </div>
+                    <div class="soft-skill-controls">
+                        <button class="management-add-btn admin-only" id="addSoftSkillBtn">
+                            <i class="fas fa-plus"></i> Add Soft Skill
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Experience Sub-tab -->
+            <div class="sub-content" id="sub-experience">
+                <div id="experienceContainer">
+                    <!-- Experiences rendered by JavaScript -->
+                </div>
+                <div class="experience-controls">
+                    <button class="management-add-btn admin-only" id="addExperienceBtn">
+                        <i class="fas fa-plus"></i> Add Experience
+                    </button>
+                </div>
+            </div>
+
+            <!-- Certificates Sub-tab -->
+            <div class="sub-content" id="sub-certificates">
+                <div class="certificates-wrapper" id="certificatesWrapper">
+                    <div class="certificates-horizontal" id="certificatesContainer">
+                        <!-- Certificates rendered by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="certificate-controls">
+                    <button class="btn-add-certificate admin-only" id="addCertificateBtn">
+                        <i class="fas fa-certificate"></i> Add Certificate
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PROJECTS SECTION -->
+    <!-- ========================================================= -->
+    <section id="projects" class="page-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-project-diagram"></i> My Projects</h2>
+
+            <div class="projects-wrapper" id="projectsWrapper">
+                <div class="projects-horizontal" id="projectsContainer">
+                    <!-- Projects rendered by JavaScript -->
+                </div>
+            </div>
+
+            <div class="project-controls">
+                <button class="btn-add admin-only" id="addProjectBtn"><i class="fas fa-plus-circle"></i> Add Project</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABOUT SECTION -->
+    <!-- ========================================================= -->
+    <section id="about" class="page-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-user-astronaut"></i> About</h2>
+
+            <div class="sub-nav" id="aboutSubNav">
+                <a href="#" class="active" data-sub="cv">CV</a>
+                <a href="#" data-sub="contact">Contact</a>
+            </div>
+
+            <div class="sub-content active" id="sub-cv">
+                <div class="cv-box">
+                    <h3 style="margin-bottom:12px;">📄 Download My CV</h3>
+                    <p style="margin-bottom:25px; color:var(--color-muted);">
+                        Get my detailed CV in PDF format.
+                    </p>
+                    <div class="cv-buttons">
+    <a href="assets/ATS_CV.pdf"
+       class="btn"
+       download="ATS_CV.pdf">
+        <i class="fas fa-download"></i>
+        Download CV
+    </a>
+</div>
+                    <p style="margin-top:18px; font-size:14px; color:var(--color-muted); opacity:0.6;">
+                        <i class="fas fa-info-circle"></i> Upload your CV to 'assets' folder and update the link.
+                    </p>
+                </div>
+            </div>
+
+            <div class="sub-content" id="sub-contact">
+                <div class="card" style="text-align:center; padding:45px;">
+                    <p class="contact-email">
+                        <a href="mailto:dilinipriyadarshani2003@gmail.com" style="color:inherit; text-decoration:none;">
+                            <i class="fas fa-envelope" style="color:var(--color-gold);"></i>
+                            <strong>dilinipriyadarshani2003@gmail.com</strong>
+                        </a>
+                    </p>
+                    <div class="contact-links">
+                        <a href="https://www.linkedin.com/in/dilini-priyadarshani-a7718b293" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-linkedin-in"></i> LinkedIn
+                        </a>
+                        <a href="https://github.com/DiliniPriyadarshani" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://x.com/dilinisgd" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-x-twitter"></i> X
+                        </a>
+                        <a href="mailto:dilinipriyadarshani2003@gmail.com?subject=Portfolio%20Contact&body=Hello%20Dilini%2C%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20get%20in%20touch.%0A%0A">
+                            <i class="fas fa-envelope"></i> Email Me
+                        </a>
+                    </div>
+                    <p style="margin-top:25px; color:var(--color-muted);">
+                        <i class="fas fa-hand-peace"></i> Let's connect! Open to opportunities.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================================= -->
+    <footer>
+        <div class="container">
+            <p>
+                <i class="fas fa-copyright"></i> 2026 Dilini Priyadarshani. Built with
+                <i class="fas fa-heart" style="color:var(--color-gold);"></i> &amp;
+                <i class="fas fa-code"></i> using MYNexus Gold Edition.
+            </p>
+
+            <div style="margin-top:16px;">
+                <a href="#" id="adminLoginBtn" class="admin-login-text" aria-label="Admin Login">
+                    <i class="fas fa-lock"></i> Admin Login
+                </a>
+
+                <div class="admin-status">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>Admin mode: <strong>ACTIVE</strong></span>
+                    <button id="openAdminPanelBtn" class="admin-login-btn" type="button">
+                        <i class="fas fa-sliders"></i> Admin Panel
+                    </button>
+                    <button id="logoutBtn" class="admin-login-btn" type="button">
+                        <i class="fas fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTop" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- =========================================================
+     ADMIN LOGIN
+     ========================================================= -->
+<div class="admin-overlay" id="adminLoginOverlay" aria-hidden="true">
+    <div class="admin-panel-box">
+        <h3><i class="fas fa-lock"></i> Admin Login</h3>
+        <p>Public visitors cannot access portfolio management controls.</p>
+
+        <label class="admin-label" for="adminUsername">Username</label>
+        <input class="admin-input" id="adminUsername" autocomplete="username" placeholder="Enter admin username">
+
+        <label class="admin-label" for="adminPassword">Password</label>
+        <input class="admin-input" id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter admin password">
+
+        <div class="admin-error" id="adminLoginError">Invalid username or password.</div>
+
+        <div class="admin-panel-actions">
+            <button class="admin-close" id="adminLoginCancel" type="button">Cancel</button>
+            <button class="manage-btn primary" id="adminLoginSubmit" type="button">
+                <i class="fas fa-right-to-bracket"></i> Login
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     ADMIN PANEL
+     ========================================================= -->
+<div class="admin-overlay" id="adminPanelOverlay" aria-hidden="true">
+    <div class="admin-panel-box">
+        <h3><i class="fas fa-user-shield"></i> Admin Panel</h3>
+        <p>Only logged-in admin users can see and use the management controls.</p>
+
+        <div class="admin-panel-grid">
+            <button class="admin-panel-action" data-admin-target="education">
+                <i class="fas fa-code"></i> Manage Skills
+            </button>
+            <button class="admin-panel-action" data-admin-target="experience">
+                <i class="fas fa-briefcase"></i> Manage Experience
+            </button>
+            <button class="admin-panel-action" data-admin-target="certificates">
+                <i class="fas fa-certificate"></i> Manage Certificates
+            </button>
+            <button class="admin-panel-action" data-admin-target="projects">
+                <i class="fas fa-project-diagram"></i> Manage Projects
+            </button>
+        </div>
+
+        <div class="admin-panel-actions">
+            <button class="admin-close" id="adminPanelClose" type="button">Close</button>
+            <button class="admin-logout" id="adminPanelLogout" type="button">
+                <i class="fas fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="manage-modal" id="manageModal" aria-hidden="true"><div class="manage-dialog" role="dialog" aria-modal="true"><h3 id="manageModalTitle">Add Item</h3><div class="manage-step-label" id="manageStepLabel"></div><label class="manage-field-label" id="manageFieldLabel" for="manageField"></label><input class="manage-field" id="manageField" autocomplete="off"><div class="manage-actions"><button class="manage-btn" id="manageCancelBtn" type="button">Cancel</button><div class="manage-actions-right"><button class="manage-btn" id="manageBackBtn" type="button">Back</button><button class="manage-btn primary" id="manageNextBtn" type="button">Next</button></div></div></div></div>
+
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================================= -->
+    <script>
+        // =========================================================
+        // 1. SCROLL SPY
+        // =========================================================
+        const sections = document.querySelectorAll('.page-section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        function updateActiveLink() {
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveLink);
+        updateActiveLink();
+
+        // =========================================================
+        // 2. SUB-NAVIGATION
+        // =========================================================
+        document.querySelectorAll('.sub-nav').forEach(nav => {
+            nav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const parentNav = link.closest('.sub-nav');
+                    const targetSub = link.dataset.sub;
+
+                    parentNav.querySelectorAll('a').forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+
+                    const parentSection = parentNav.closest('.page-section');
+                    parentSection.querySelectorAll('.sub-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+
+                    const targetContent = document.getElementById('sub-' + targetSub);
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // =========================================================
+        // 3. SKILLS - PART 1: Technical Skills (Circles with Add/Delete)
+        // =========================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            const skillsContainer = document.getElementById("skillsContainer");
+            const addSkillBtn = document.getElementById("addSkillBtn");
+            const softSkillsContainer = document.getElementById("softSkillsContainer");
+
+            // Default Technical Skills
+            const defaultTechSkills = [
+                { name: "HTML/CSS", icon: "fab fa-html5" },
+                { name: "JavaScript", icon: "fab fa-js" },
+                { name: "React", icon: "fab fa-react" },
+                { name: "Node.js", icon: "fab fa-node-js" },
+                { name: "Java", icon: "fab fa-java" },
+                { name: "Python", icon: "fab fa-python" },
+                { name: "Git", icon: "fab fa-git-alt" }
+            ];
+
+            let savedTechSkills = localStorage.getItem("mynexusTechSkills");
+            let techSkills = savedTechSkills ? JSON.parse(savedTechSkills) : [...defaultTechSkills];
+            if (!savedTechSkills) localStorage.setItem("mynexusTechSkills", JSON.stringify(techSkills));
+
+            function renderTechSkills() {
+                if (!skillsContainer) return;
+                skillsContainer.innerHTML = "";
+
+                techSkills.forEach((skill, index) => {
+                    const badge = document.createElement("div");
+                    badge.className = "skill-badge";
+                    badge.style.animationDelay = `${(index * 0.3).toFixed(1)}s`;
+
+                    const actionWrap = document.createElement("span");
+                    actionWrap.className = "skill-management-actions admin-only";
+
+                    const editBtn = document.createElement("button");
+                    editBtn.className = "technical-skill-edit admin-only";
+                    editBtn.type = "button";
+                    editBtn.innerHTML = '<i class="fas fa-pencil-alt"></i>';
+                    editBtn.title = "Edit this skill";
+                    editBtn.addEventListener("click", function(e) {
+                        e.stopPropagation();
+                        editTechSkill(index);
+                    });
+
+                    const deleteBtn = document.createElement("button");
+                    deleteBtn.className = "delete-skill admin-only";
+                    deleteBtn.innerHTML = "×";
+                    deleteBtn.title = "Remove this skill";
+                    deleteBtn.setAttribute("data-index", index);
+
+                    deleteBtn.addEventListener("click", function(e) {
+                        e.stopPropagation();
+                        const idx = parseInt(this.getAttribute("data-index"));
+                        removeTechSkill(idx);
+                    });
+
+                    // Supports both Font Awesome classes and automatically found Iconify URLs.
+                    if (skill.icon && skill.icon.startsWith("https://")) {
+                        const img = document.createElement("img");
+                        img.className = "skill-icon-img";
+                        img.src = skill.icon;
+                        img.alt = `${skill.name} icon`;
+                        img.onerror = () => {
+                            img.replaceWith(createFallbackIcon());
+                        };
+                        badge.appendChild(img);
+                    } else {
+                        const icon = document.createElement("i");
+                        icon.className = skill.icon || "fas fa-code";
+                        badge.appendChild(icon);
+                    }
+
+                    const name = document.createElement("span");
+                    name.className = "skill-name";
+                    name.textContent = skill.name;
+                    badge.appendChild(name);
+                    actionWrap.appendChild(editBtn);
+                    actionWrap.appendChild(deleteBtn);
+                    badge.appendChild(actionWrap);
+                    skillsContainer.appendChild(badge);
+                });
+            }
+
+            function createFallbackIcon() {
+                const icon = document.createElement("i");
+                icon.className = "fas fa-code";
+                return icon;
+            }
+
+            function removeTechSkill(index) {
+                if (techSkills.length <= 1) {
+                    alert("You must have at least one technical skill!");
+                    return;
+                }
+                techSkills.splice(index, 1);
+                saveTechSkills();
+                renderTechSkills();
+            }
+
+            async function editTechSkill(index) {
+                if (!techSkills[index]) return;
+                const oldName = techSkills[index].name;
+                const newName = prompt("Edit technical skill name:", oldName);
+                if (!newName || !newName.trim()) return;
+
+                const name = newName.trim();
+                if (techSkills.some((s,i) => i !== index && s.name.toLowerCase() === name.toLowerCase())) {
+                    alert(`${name} is already in your skills.`);
+                    return;
+                }
+
+                techSkills[index].name = name;
+                techSkills[index].icon = "fas fa-spinner fa-spin";
+                renderTechSkills();
+
+                const iconUrl = await findAutomaticSkillIcon(name);
+                techSkills[index].icon = iconUrl || "fas fa-code";
+                saveTechSkills();
+                renderTechSkills();
+            }
+
+            // Finds the closest technology icon automatically from Iconify.
+            // This means the user does NOT need to know Font Awesome/icon class names.
+            async function findAutomaticSkillIcon(skillName) {
+                const query = encodeURIComponent(skillName.trim());
+
+                try {
+                    const response = await fetch(
+                        `https://api.iconify.design/search?query=${query}&limit=1`
+                    );
+
+                    if (!response.ok) throw new Error("Icon search failed");
+
+                    const data = await response.json();
+                    const iconName = data && data.icons && data.icons[0];
+
+                    if (iconName) {
+                        const parts = iconName.split(":");
+                        if (parts.length === 2) {
+                            return `https://api.iconify.design/${parts[0]}/${parts[1]}.svg?color=%23D4AF37`;
+                        }
+                    }
+                } catch (error) {
+                    console.warn("Automatic icon search failed:", error);
+                }
+
+                return null;
+            }
+
+            async function addTechSkill() {
+                const skillName = prompt(
+                    "Enter technical skill name:\n\nExample: C#, Kotlin, Swift, Angular, Vue, SQL, Power BI, TensorFlow, Figma, etc."
+                );
+
+                if (!skillName || skillName.trim() === "") return;
+
+                const name = skillName.trim();
+
+                // Prevent duplicate skills.
+                const alreadyExists = techSkills.some(
+                    skill => skill.name.toLowerCase() === name.toLowerCase()
+                );
+
+                if (alreadyExists) {
+                    alert(`${name} is already in your skills.`);
+                    return;
+                }
+
+                // Show a temporary generic icon while the real icon is being found.
+                techSkills.push({
+                    name: name,
+                    icon: "fas fa-spinner fa-spin"
+                });
+                renderTechSkills();
+
+                const newIndex = techSkills.length - 1;
+                const iconUrl = await findAutomaticSkillIcon(name);
+
+                techSkills[newIndex].icon = iconUrl || "fas fa-code";
+                saveTechSkills();
+                renderTechSkills();
+            }
+
+            function saveTechSkills() {
+                localStorage.setItem("mynexusTechSkills", JSON.stringify(techSkills));
+            }
+
+            async function refreshMissingIcons() {
+                let changed = false;
+
+                for (const skill of techSkills) {
+                    if (skill.icon === "fas fa-code" || !skill.icon) {
+                        const iconUrl = await findAutomaticSkillIcon(skill.name);
+                        if (iconUrl) {
+                            skill.icon = iconUrl;
+                            changed = true;
+                        }
+                    }
+                }
+
+                if (changed) {
+                    saveTechSkills();
+                    renderTechSkills();
+                }
+            }
+
+            // =========================================================
+            // 4. SKILLS - PART 2: Soft Skills (Add / Delete + Auto Icon)
+            // =========================================================
+            const defaultSoftSkills = [
+                { id: 1, name: "Communication", icon: "fas fa-comments" },
+                { id: 2, name: "Teamwork", icon: "fas fa-users" },
+                { id: 3, name: "Problem Solving", icon: "fas fa-lightbulb" },
+                { id: 4, name: "Time Management", icon: "fas fa-clock" },
+                { id: 5, name: "Leadership", icon: "fas fa-users-cog" }
+            ];
+
+            let savedSoftSkills = localStorage.getItem("mynexusSoftSkills");
+            let softSkills = savedSoftSkills ? JSON.parse(savedSoftSkills) : [...defaultSoftSkills];
+            if (!savedSoftSkills) localStorage.setItem("mynexusSoftSkills", JSON.stringify(softSkills));
+
+            let nextSoftSkillId = softSkills.reduce((max, skill) => Math.max(max, Number(skill.id) || 0), 0) + 1;
+
+            function saveSoftSkills() {
+                localStorage.setItem("mynexusSoftSkills", JSON.stringify(softSkills));
+            }
+
+            function renderSoftSkills() {
+                if (!softSkillsContainer) return;
+                softSkillsContainer.innerHTML = "";
+
+                softSkills.forEach((skill, index) => {
+                    const btn = document.createElement("button");
+                    btn.className = "soft-skill-btn";
+                    btn.type = "button";
+                    btn.style.position = "relative";
+                    btn.innerHTML = `<i class="${skill.icon || 'fas fa-star'}"></i> ${skill.name}`;
+
+                    const editBtn = document.createElement("button");
+                    editBtn.className = "soft-skill-edit admin-only";
+                    editBtn.type = "button";
+                    editBtn.title = "Edit soft skill";
+                    editBtn.innerHTML = '<i class="fas fa-pencil-alt"></i>';
+                    editBtn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        editSoftSkill(index);
+                    });
+
+                    const deleteBtn = document.createElement("button");
+                    deleteBtn.className = "soft-skill-delete admin-only";
+                    deleteBtn.type = "button";
+                    deleteBtn.title = "Remove soft skill";
+                    deleteBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    deleteBtn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (softSkills.length <= 1) {
+                            alert("You must have at least one soft skill!");
+                            return;
+                        }
+                        if (!confirm(`Remove ${skill.name}?`)) return;
+                        softSkills.splice(index, 1);
+                        saveSoftSkills();
+                        renderSoftSkills();
+                    });
+
+                    btn.appendChild(editBtn);
+                    btn.appendChild(deleteBtn);
+                    softSkillsContainer.appendChild(btn);
+                });
+            }
+
+            async function editSoftSkill(index) {
+                if (!softSkills[index]) return;
+                const oldName = softSkills[index].name;
+                const newName = prompt("Edit soft skill name:", oldName);
+                if (!newName || !newName.trim()) return;
+
+                const name = newName.trim();
+                if (softSkills.some((s,i) => i !== index && s.name.toLowerCase() === name.toLowerCase())) {
+                    alert(`${name} is already in your soft skills.`);
+                    return;
+                }
+
+                softSkills[index].name = name;
+                softSkills[index].icon = "fas fa-spinner fa-spin";
+                renderSoftSkills();
+
+                const iconUrl = await findAutomaticSkillIcon(name);
+                softSkills[index].icon = iconUrl || getSoftSkillFallbackIcon(name);
+                saveSoftSkills();
+                renderSoftSkills();
+            }
+
+            async function addSoftSkill() {
+                const skillName = prompt(
+                    "Enter soft skill name:\n\nExample: Creativity, Adaptability, Critical Thinking, Communication, Teamwork"
+                );
+                if (!skillName || !skillName.trim()) return;
+
+                const name = skillName.trim();
+                if (softSkills.some(skill => skill.name.toLowerCase() === name.toLowerCase())) {
+                    alert(`${name} is already in your soft skills.`);
+                    return;
+                }
+
+                const newSkill = {
+                    id: nextSoftSkillId++,
+                    name,
+                    icon: "fas fa-spinner fa-spin"
+                };
+                softSkills.push(newSkill);
+                renderSoftSkills();
+
+                const iconUrl = await findAutomaticSkillIcon(name);
+                newSkill.icon = iconUrl || getSoftSkillFallbackIcon(name);
+                saveSoftSkills();
+                renderSoftSkills();
+            }
+
+            function getSoftSkillFallbackIcon(name) {
+                const n = name.toLowerCase();
+                if (n.includes("communication") || n.includes("speaking")) return "fas fa-comments";
+                if (n.includes("team") || n.includes("collab")) return "fas fa-users";
+                if (n.includes("lead")) return "fas fa-user-tie";
+                if (n.includes("time")) return "fas fa-clock";
+                if (n.includes("problem") || n.includes("think") || n.includes("critical")) return "fas fa-lightbulb";
+                if (n.includes("creative") || n.includes("creativity")) return "fas fa-palette";
+                if (n.includes("adapt")) return "fas fa-arrows-rotate";
+                if (n.includes("stress")) return "fas fa-heart-pulse";
+                if (n.includes("organization")) return "fas fa-list-check";
+                return "fas fa-star";
+            }
+
+            const addSoftSkillBtn = document.getElementById("addSoftSkillBtn");
+            if (addSoftSkillBtn) addSoftSkillBtn.addEventListener("click", addSoftSkill);
+
+            // =========================================================
+            // 5. EXPERIENCE - Add / Edit / Delete
+            // =========================================================
+            const experienceContainer = document.getElementById("experienceContainer");
+            const addExperienceBtn = document.getElementById("addExperienceBtn");
+
+            const defaultExperiences = [
+                {
+                    id: 1,
+                    title: "[Internship / Volunteer Position]",
+                    organization: "[Organization Name]",
+                    year: "[Year]",
+                    description: "Front-end development, testing, and documentation.",
+                    icon: "fas fa-bolt"
+                },
+                {
+                    id: 2,
+                    title: "[Leadership / Competition]",
+                    organization: "[Event Name]",
+                    year: "[Year]",
+                    description: "Led a team of 5 and secured 2nd place in a hackathon.",
+                    icon: "fas fa-trophy"
+                }
+            ];
+
+            let savedExperiences = localStorage.getItem("mynexusExperiences");
+            let experiences = savedExperiences ? JSON.parse(savedExperiences) : [...defaultExperiences];
+            if (!savedExperiences) localStorage.setItem("mynexusExperiences", JSON.stringify(experiences));
+
+            let nextExperienceId = experiences.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
+
+            function saveExperiences() {
+                localStorage.setItem("mynexusExperiences", JSON.stringify(experiences));
+            }
+
+            function renderExperiences() {
+                if (!experienceContainer) return;
+                experienceContainer.innerHTML = "";
+
+                experiences.forEach((exp, index) => {
+                    const item = document.createElement("div");
+                    item.className = "exp-item experience-item-managed";
+                    item.innerHTML = `
+                        <div class="experience-actions admin-only">
+                            <button class="experience-edit admin-only" type="button" title="Edit experience" data-index="${index}">
+                                <i class="fas fa-pencil-alt"></i>
+                            </button>
+                            <button class="experience-delete admin-only" type="button" title="Remove experience" data-index="${index}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <h3><i class="${exp.icon || 'fas fa-briefcase'}"></i> ${escapeHtml(exp.title)}</h3>
+                        <p class="meta"><i class="fas fa-building"></i> ${escapeHtml(exp.organization)} | ${escapeHtml(exp.year)}</p>
+                        <p>${escapeHtml(exp.description)}</p>
+                    `;
+                    experienceContainer.appendChild(item);
+                });
+
+                experienceContainer.querySelectorAll(".experience-edit").forEach(btn => {
+                    btn.addEventListener("click", () => editExperience(Number(btn.dataset.index)));
+                });
+                experienceContainer.querySelectorAll(".experience-delete").forEach(btn => {
+                    btn.addEventListener("click", () => deleteExperience(Number(btn.dataset.index)));
+                });
+            }
+
+            function escapeHtml(value) {
+                const div = document.createElement("div");
+                div.textContent = value ?? "";
+                return div.innerHTML;
+            }
+            function addExperience() { openManageWizard("experience", "add", null); }
+
+            function editExperience(index) { openManageWizard("experience", "edit", index); }
+
+            function deleteExperience(index) {
+                if (!experiences[index]) return;
+                if (experiences.length <= 1) {
+                    alert("You must have at least one experience!");
+                    return;
+                }
+                if (!confirm(`Remove ${experiences[index].title}?`)) return;
+                experiences.splice(index, 1);
+                saveExperiences();
+                renderExperiences();
+            }
+
+            function getExperienceIcon(title) {
+                const n = title.toLowerCase();
+                if (n.includes("intern")) return "fas fa-briefcase";
+                if (n.includes("volunteer")) return "fas fa-hands-helping";
+                if (n.includes("leader") || n.includes("leadership")) return "fas fa-users-cog";
+                if (n.includes("competition") || n.includes("hackathon") || n.includes("award")) return "fas fa-trophy";
+                if (n.includes("project")) return "fas fa-project-diagram";
+                if (n.includes("developer") || n.includes("developer")) return "fas fa-laptop-code";
+                return "fas fa-briefcase";
+            }
+
+            if (addExperienceBtn) addExperienceBtn.addEventListener("click", addExperience);
+            renderExperiences();
+
+            // Initial renders
+            renderTechSkills();
+            renderSoftSkills();
+            refreshMissingIcons();
+
+            // Add Skill button event
+            if (addSkillBtn) {
+                addSkillBtn.addEventListener("click", addTechSkill);
+            }
+        });
+
+        // =========================================================
+        // Add/Edit wizard with Back support for Experience, Certificates and Projects
+        // =========================================================
+        const manageModal = document.getElementById("manageModal");
+        const manageField = document.getElementById("manageField");
+        const manageFieldLabel = document.getElementById("manageFieldLabel");
+        const manageStepLabel = document.getElementById("manageStepLabel");
+        const manageModalTitle = document.getElementById("manageModalTitle");
+        const manageBackBtn = document.getElementById("manageBackBtn");
+        const manageNextBtn = document.getElementById("manageNextBtn");
+        const manageCancelBtn = document.getElementById("manageCancelBtn");
+        let wizard = null;
+        const wizardFields = {
+            experience:["title","organization","year","description"],
+            certificate:["title","issuer","date","credential","image"],
+            project:["title","tools","problem","contribution","image","github","demo"]
+        };
+        const wizardLabels = {
+            experience:{title:"Experience / Position Name",organization:"Organization / Company / Event",year:"Year / Period",description:"Description / Contribution"},
+            certificate:{title:"Certificate Title",issuer:"Issuing Organization",date:"Date / Year",credential:"Credential ID / Verification Link",image:"Certificate Image Path (optional)"},
+            project:{title:"Project Title",tools:"Tools / Technologies",problem:"Problem",contribution:"Your Contribution",image:"Project Image Path (optional)",github:"GitHub URL (optional)",demo:"Live Demo URL (optional)"}
+        };
+        function openManageWizard(type,mode,index){
+            const fields=wizardFields[type]; const source=mode==='edit' ? (type==='experience'?experiences[index]:type==='certificate'?certificates[index]:projects[index]) : {};
+            if(mode==='edit' && !source) return;
+            wizard={type,mode,index,fields,values:fields.map(k=>source[k]??''),step:0};
+            manageModalTitle.textContent=(mode==='edit'?'Edit ':'Add ')+(type==='experience'?'Experience':type==='certificate'?'Certificate':'Project');
+            manageModal.classList.add('show'); manageModal.setAttribute('aria-hidden','false'); renderWizardStep();
+        }
+        function renderWizardStep(){
+            const key=wizard.fields[wizard.step];
+            manageStepLabel.textContent=`Step ${wizard.step+1} of ${wizard.fields.length}`;
+            manageFieldLabel.textContent=wizardLabels[wizard.type][key];
+            manageField.value=wizard.values[wizard.step]||'';
+            manageBackBtn.style.display=wizard.step===0?'none':'inline-block';
+            manageNextBtn.textContent=wizard.step===wizard.fields.length-1?(wizard.mode==='edit'?'Save Changes':'Finish'):'Next';
+            setTimeout(()=>manageField.focus(),30);
+        }
+        function closeManageWizard(){manageModal.classList.remove('show');manageModal.setAttribute('aria-hidden','true');wizard=null;}
+        function wizardSave(){
+            const v={}; wizard.fields.forEach((k,i)=>v[k]=wizard.values[i].trim());
+            if(wizard.fields.slice(0,4).some(k=>!v[k])){alert('Please complete all required details.');return;}
+            if(wizard.type==='experience'){
+                if(wizard.mode==='edit'){Object.assign(experiences[wizard.index],v,{icon:getExperienceIcon(v.title)});} else experiences.push({id:nextExperienceId++,...v,icon:getExperienceIcon(v.title)});
+                saveExperiences(); renderExperiences();
+            } else if(wizard.type==='certificate'){
+                if(wizard.mode==='edit') Object.assign(certificates[wizard.index],v); else certificates.push({id:nextCertificateId++,...v});
+                saveCertificates(); renderCertificates();
+            } else {
+                if(wizard.mode==='edit') Object.assign(projects[wizard.index],v); else projects.push({id:nextProjectId++,...v});
+                saveProjects(); renderProjects();
+            }
+            closeManageWizard();
+        }
+        manageNextBtn?.addEventListener('click',()=>{if(!wizard)return; const value=manageField.value.trim(); if(!value && wizard.step<4){alert('Please enter this detail.');return;} wizard.values[wizard.step]=manageField.value; if(wizard.step<wizard.fields.length-1){wizard.step++;renderWizardStep();}else wizardSave();});
+        manageBackBtn?.addEventListener('click',()=>{if(!wizard)return; wizard.values[wizard.step]=manageField.value; if(wizard.step>0){wizard.step--;renderWizardStep();}});
+        manageCancelBtn?.addEventListener('click',closeManageWizard);
+        manageModal?.addEventListener('click',e=>{if(e.target===manageModal)closeManageWizard();});
+        manageField?.addEventListener('keydown',e=>{if(e.key==='Enter')manageNextBtn.click();});
+
+        // =========================================================
+        // 5. PROJECTS
+        // =========================================================
+        const defaultProjects = [
+            {
+                id: 1,
+                title: '👑 MYNexus Portfolio',
+                tools: 'HTML · CSS · JavaScript',
+                problem: 'Needed a premium, dark, and elegant personal brand to showcase my work.',
+                contribution: 'Full design, development, testing, and deployment.',
+                image: 'images/portfolio.png',
+                github: 'https://github.com/DiliniPriyadarshani/MYNexus-Portfolio'
+            },
+            {
+                id: 2,
+                title: '💄 Cosmetics',
+                tools: 'Figma · HCI · UI/UX Design',
+                problem: 'A team-based HCI project for a beauty product e-commerce website.',
+                contribution: 'Designed the Login Page as my main contribution to the team project.',
+                image: 'images/login-page.png',
+                github: 'https://github.com/DiliniPriyadarshani/Cosmetics-hci-project'
+            },
+            {
+                id: 3,
+                title: '📚 FocusFlow — AI Study Planner',
+                tools: 'React · Vite · JavaScript · CSS · AI',
+                problem: 'Students often struggle to organize study goals, available time, topics, and revision into a realistic study schedule.',
+                contribution: 'Designed and developed an AI-powered study planning web app with personalized study plans, progress tracking, calendar scheduling, focus sessions, and an interactive student dashboard.',
+                image: 'images/focusflow-project.png',
+                demo: 'https://focus-flow-project-coral.vercel.app'
+            }
+        ];
+
+        let savedProjects = localStorage.getItem("mynexusProjects");
+        let projects = savedProjects ? JSON.parse(savedProjects) : [...defaultProjects];
+
+        // Keep project data in sync with the code defaults when a project already exists in localStorage.
+        // Replace the original placeholder projects with the three permanent projects.
+        const oldPlaceholderProjectTitles = [
+            '🌐 E-Commerce Website',
+            '📱 Mobile Weather App',
+            '🤖 AI Chatbot Assistant',
+            '📊 Data Analytics Dashboard'
+        ];
+        projects = projects.filter(project => !oldPlaceholderProjectTitles.includes(project.title));
+
+        defaultProjects.forEach(defaultProject => {
+            const existing = projects.find(p => Number(p.id) === Number(defaultProject.id));
+            if (existing) {
+                Object.assign(existing, defaultProject);
+            } else {
+                projects.push({ ...defaultProject });
+            }
+        });
+
+        localStorage.setItem("mynexusProjects", JSON.stringify(projects));
+
+        let nextProjectId = projects.length ? Math.max(...projects.map(p => Number(p.id) || 0)) + 1 : 1;
+
+        // =========================================================
+        // 5B. CERTIFICATES
+        // =========================================================
+        const defaultCertificates = [
+            {
+                id: 1,
+                title: 'Diploma Course in COMPUTER SCIENCE',
+                issuer: 'SLTCA Scholarship Program',
+                date: '2023',
+                credential: 'WP447/R78/IsIndWD',
+                image: 'assets/diploma-cer.png'
+            }
+        ];
+
+        let savedCertificates = localStorage.getItem("mynexusCertificates");
+        let certificates = savedCertificates ? JSON.parse(savedCertificates) : [...defaultCertificates];
+        if (!savedCertificates) {
+            localStorage.setItem("mynexusCertificates", JSON.stringify(certificates));
+        }
+
+        // Keep the permanent certificate data available when an older localStorage copy already exists.
+        // Replace the original placeholder certificates with the permanent certificate.
+        certificates = certificates.filter(certificate =>
+            certificate.id === 1 || ![
+                'Web Development Certificate',
+                'Python Programming Certificate',
+                'UI/UX Design Certificate'
+            ].includes(certificate.title)
+        );
+
+        defaultCertificates.forEach(defaultCertificate => {
+            const existing = certificates.find(c => Number(c.id) === Number(defaultCertificate.id));
+            if (existing) {
+                Object.assign(existing, defaultCertificate);
+            } else {
+                certificates.push({ ...defaultCertificate });
+            }
+        });
+        localStorage.setItem("mynexusCertificates", JSON.stringify(certificates));
+
+        let nextCertificateId = certificates.length
+            ? Math.max(...certificates.map(c => Number(c.id) || 0)) + 1
+            : 1;
+
+        function saveCertificates() {
+            localStorage.setItem("mynexusCertificates", JSON.stringify(certificates));
+        }
+
+        function renderCertificates() {
+            const container = document.getElementById('certificatesContainer');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            certificates.forEach((certificate, index) => {
+                const card = document.createElement('div');
+                card.className = 'certificate-card';
+
+                const accentIcons = ['fa-award', 'fa-certificate', 'fa-medal', 'fa-graduation-cap'];
+                const icon = accentIcons[index % accentIcons.length];
+
+                card.innerHTML = `
+                    <div class="certificate-graphic">
+                        ${certificate.image
+                            ? `<img src="${certificate.image}" alt="${certificate.title} certificate image" style="width:100%;height:100%;object-fit:contain;display:block;">`
+                            : `<i class="fas ${icon}"></i>`}
+                    </div>
+                    <div class="certificate-body">
+                        <h3>${certificate.title}</h3>
+                        <div class="issuer"><i class="fas fa-building"></i> ${certificate.issuer}</div>
+                        <div class="certificate-date"><i class="fas fa-calendar-alt"></i> ${certificate.date}</div>
+                        <span class="credential">
+                            <i class="fas fa-fingerprint"></i>
+                            ${certificate.credential}
+                        </span>
+                    </div>
+                    <button class="certificate-edit admin-only" data-index="${index}" title="Edit certificate"><i class="fas fa-pencil-alt"></i></button>
+                    <button class="delete-certificate admin-only" data-id="${certificate.id}" title="Remove certificate">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+
+                container.appendChild(card);
+            });
+
+            document.querySelectorAll('.certificate-edit').forEach(btn => { btn.addEventListener('click', function(e){ e.stopPropagation(); editCertificate(Number(this.dataset.index)); }); });
+
+            document.querySelectorAll('.delete-certificate').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const id = parseInt(this.dataset.id);
+                    deleteCertificate(id);
+                });
+            });
+        }
+
+        function deleteCertificate(id) {
+            if (certificates.length <= 1) {
+                alert('You must have at least one certificate!');
+                return;
+            }
+
+            certificates = certificates.filter(c => c.id !== id);
+            saveCertificates();
+            renderCertificates();
+        }
+        function addCertificate() { openManageWizard("certificate", "add", null); }
+
+        function editCertificate(index) { openManageWizard("certificate", "edit", index); }
+
+        function saveProjects() {
+            localStorage.setItem("mynexusProjects", JSON.stringify(projects));
+        }
+
+        function renderProjects() {
+            const container = document.getElementById('projectsContainer');
+            container.innerHTML = '';
+
+            projects.forEach((project, index) => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                card.innerHTML = `
+                    ${project.image
+                        ? `<div class="project-image-wrap"><img class="project-image" src="${project.image}" alt="${project.title} project image"></div>`
+                        : `<div class="project-placeholder"><i class="fas fa-image"></i></div>`}
+                    <div class="card-body">
+                        <h3>${project.title}</h3>
+                        <span class="tools"><i class="fas fa-code"></i> ${project.tools}</span>
+                        <p><strong>Problem:</strong> ${project.problem}</p>
+                        <p><strong>Contribution:</strong> ${project.contribution}</p>
+                        <p>
+                            ${project.github ? `<a href="${project.github}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View Project</a>` : ''}
+                            ${project.demo ? `<a class="project-demo-link" href="${project.demo}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : ''}
+                        </p>
+                    </div>
+                    <button class="project-edit admin-only" data-index="${index}" title="Edit project"><i class="fas fa-pencil-alt"></i></button>
+                    <button class="delete-project admin-only" data-id="${project.id}"><i class="fas fa-times"></i></button>
+                `;
+                container.appendChild(card);
+            });
+
+            document.querySelectorAll('.project-edit').forEach(btn => { btn.addEventListener('click', function(e){ e.stopPropagation(); editProject(Number(this.dataset.index)); }); });
+
+            document.querySelectorAll('.delete-project').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const id = parseInt(this.dataset.id);
+                    deleteProject(id);
+                });
+            });
+        }
+
+        function deleteProject(id) {
+            if (projects.length <= 1) {
+                alert('You must have at least one project!');
+                return;
+            }
+            projects = projects.filter(p => p.id !== id);
+            saveProjects();
+            renderProjects();
+        }
+        function addProject() { openManageWizard("project", "add", null); }
+
+        function editProject(index) { openManageWizard("project", "edit", index); }
+
+        document.getElementById('addProjectBtn').addEventListener('click', addProject);
+
+        const addCertificateBtn = document.getElementById('addCertificateBtn');
+        if (addCertificateBtn) {
+            addCertificateBtn.addEventListener('click', addCertificate);
+        }
+
+        renderProjects();
+        renderCertificates();
+
+
+        // =========================================================
+        // ADMIN AUTHENTICATION / PUBLIC MODE
+        // Front-end-only protection for a static HTML portfolio.
+        // Change these credentials before publishing.
+        // =========================================================
+        const ADMIN_USERNAME = "admin";
+        const ADMIN_PASSWORD = "admin123";
+
+        const adminLoginBtn = document.getElementById("adminLoginBtn");
+        const adminLoginOverlay = document.getElementById("adminLoginOverlay");
+        const adminPanelOverlay = document.getElementById("adminPanelOverlay");
+        const adminUsername = document.getElementById("adminUsername");
+        const adminPassword = document.getElementById("adminPassword");
+        const adminLoginError = document.getElementById("adminLoginError");
+        const adminLoginSubmit = document.getElementById("adminLoginSubmit");
+        const adminLoginCancel = document.getElementById("adminLoginCancel");
+        const openAdminPanelBtn = document.getElementById("openAdminPanelBtn");
+        const adminPanelClose = document.getElementById("adminPanelClose");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const adminPanelLogout = document.getElementById("adminPanelLogout");
+
+        function isAdminLoggedIn(){
+            return sessionStorage.getItem("mynexusAdminLoggedIn") === "true";
+        }
+
+        function setAdminMode(enabled){
+            document.body.classList.toggle("admin-mode", enabled);
+            if(enabled){
+                sessionStorage.setItem("mynexusAdminLoggedIn","true");
+            }else{
+                sessionStorage.removeItem("mynexusAdminLoggedIn");
+                closeAdminLogin();
+                closeAdminPanel();
+            }
+        }
+
+        function openAdminLogin(){
+            adminLoginOverlay.classList.add("show");
+            adminLoginOverlay.setAttribute("aria-hidden","false");
+            adminLoginError.classList.remove("show");
+            adminUsername.value = "";
+            adminPassword.value = "";
+            setTimeout(() => adminUsername.focus(),50);
+        }
+
+        function closeAdminLogin(){
+            adminLoginOverlay.classList.remove("show");
+            adminLoginOverlay.setAttribute("aria-hidden","true");
+        }
+
+        function openAdminPanel(){
+            if(!isAdminLoggedIn()) return openAdminLogin();
+            adminPanelOverlay.classList.add("show");
+            adminPanelOverlay.setAttribute("aria-hidden","false");
+        }
+
+        function closeAdminPanel(){
+            adminPanelOverlay.classList.remove("show");
+            adminPanelOverlay.setAttribute("aria-hidden","true");
+        }
+
+        function performAdminLogin(){
+            const username = adminUsername.value.trim();
+            const password = adminPassword.value;
+
+            if(username === ADMIN_USERNAME && password === ADMIN_PASSWORD){
+                setAdminMode(true);
+                closeAdminLogin();
+                openAdminPanel();
+            }else{
+                adminLoginError.classList.add("show");
+                adminPassword.value = "";
+                adminPassword.focus();
+            }
+        }
+
+        function performLogout(){
+            setAdminMode(false);
+        }
+
+        adminLoginBtn?.addEventListener("click",(e)=>{
+            e.preventDefault();
+            openAdminLogin();
+        });
+        adminLoginCancel?.addEventListener("click",closeAdminLogin);
+        adminLoginSubmit?.addEventListener("click",performAdminLogin);
+        openAdminPanelBtn?.addEventListener("click",openAdminPanel);
+        adminPanelClose?.addEventListener("click",closeAdminPanel);
+        logoutBtn?.addEventListener("click",performLogout);
+        adminPanelLogout?.addEventListener("click",performLogout);
+
+        [adminUsername,adminPassword].forEach(input=>{
+            input?.addEventListener("keydown",e=>{
+                if(e.key === "Enter") performAdminLogin();
+            });
+        });
+
+        adminLoginOverlay?.addEventListener("click",e=>{
+            if(e.target === adminLoginOverlay) closeAdminLogin();
+        });
+        adminPanelOverlay?.addEventListener("click",e=>{
+            if(e.target === adminPanelOverlay) closeAdminPanel();
+        });
+
+        document.querySelectorAll("[data-admin-target]").forEach(btn=>{
+            btn.addEventListener("click",()=>{
+                const target = btn.dataset.adminTarget;
+                closeAdminPanel();
+
+                if(target === "education"){
+                    document.getElementById("education")?.scrollIntoView({behavior:"smooth"});
+                    document.querySelector('#eduSubNav a[data-sub="skills"]')?.click();
+                }else if(target === "experience"){
+                    document.getElementById("education")?.scrollIntoView({behavior:"smooth"});
+                    document.querySelector('#eduSubNav a[data-sub="experience"]')?.click();
+                }else if(target === "certificates"){
+                    document.getElementById("education")?.scrollIntoView({behavior:"smooth"});
+                    document.querySelector('#eduSubNav a[data-sub="certificates"]')?.click();
+                }else if(target === "projects"){
+                    document.getElementById("projects")?.scrollIntoView({behavior:"smooth"});
+                }
+            });
+        });
+
+        // Never expose management controls to a public visitor.
+        setAdminMode(isAdminLoggedIn());
+
+
+        // =========================================================
+        // 6. HAMBURGER
+        // =========================================================
+        const hamburger = document.getElementById('hamburger');
+        const navLinksMobile = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinksMobile.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinksMobile.classList.remove('active');
+            });
+        });
+
+        // =========================================================
+        // 7. SCROLL TO TOP
+        // =========================================================
+        const scrollBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollBtn.classList.add('show');
+            } else {
+                scrollBtn.classList.remove('show');
+            }
+        });
+
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+
+</body>
+</html>
