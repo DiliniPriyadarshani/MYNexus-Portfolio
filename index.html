@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MYNexus • Gold Edition</title>
+    <title>MYNexus</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1892,7 +1892,239 @@
                 iconGlow 3.8s ease-in-out infinite;
         }
 
-    </style>
+    
+        .cv-buttons {
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:15px;
+            flex-wrap:wrap;
+            margin-top:25px;
+        }
+        .cv-buttons .btn { min-width:150px; text-align:center; }
+        @media screen and (max-width:480px) {
+            .cv-buttons { flex-direction:column; }
+            .cv-buttons .btn { width:100%; }
+        }
+        /* =========================================================
+           SOFT SKILLS + EXPERIENCE MANAGEMENT
+           ========================================================= */
+        .soft-skill-controls,
+        .experience-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .soft-skill-btn {
+            position: relative;
+        }
+
+        .soft-skill-delete,
+        .experience-delete,
+        .experience-edit {
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.14);
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: .25s ease;
+            z-index: 3;
+        }
+
+        .soft-skill-delete {
+            top: -9px;
+            right: -9px;
+            background: rgba(180,35,35,.92);
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .soft-skill-delete:hover {
+            transform: scale(1.12);
+            box-shadow: 0 0 16px rgba(255,70,70,.35);
+        }
+
+        .experience-actions {
+            display: flex;
+            gap: 8px;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+        }
+
+        .experience-item-managed {
+            position: relative;
+            padding-right: 105px;
+        }
+
+        .experience-edit {
+            position: static;
+            background: rgba(212,175,55,.12);
+            color: var(--color-gold);
+        }
+
+        .experience-delete {
+            position: static;
+            background: rgba(180,35,35,.12);
+            color: #ff7777;
+        }
+
+        .experience-edit:hover,
+        .experience-delete:hover {
+            transform: scale(1.08);
+        }
+
+        .management-add-btn {
+            border: 1px solid rgba(212,175,55,.45);
+            background: rgba(212,175,55,.08);
+            color: var(--color-gold);
+            padding: 11px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .management-add-btn:hover {
+            background: rgba(212,175,55,.16);
+            box-shadow: 0 0 22px rgba(212,175,55,.18);
+            transform: translateY(-2px);
+        }
+
+        @media screen and (max-width: 600px) {
+            .experience-item-managed {
+                padding-right: 20px;
+                padding-top: 58px;
+            }
+            .experience-actions {
+                top: 15px;
+                left: 16px;
+                right: auto;
+            }
+        }
+
+
+.manage-modal{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:99999;padding:20px}.manage-modal.show{display:flex}.manage-dialog{width:min(520px,100%);background:#111;border:1px solid rgba(212,175,55,.3);border-radius:26px;box-shadow:0 24px 80px rgba(0,0,0,.65);padding:28px}.manage-dialog h3{margin:0 0 8px;color:#fff}.manage-step-label{font-size:12px;color:#aaa;margin-bottom:18px}.manage-field-label{display:block;color:#ddd;font-weight:700;margin-bottom:8px}.manage-field{width:100%;box-sizing:border-box;padding:13px 15px;border-radius:13px;border:1px solid #333;background:#191919;color:#fff;outline:none;font:inherit}.manage-field:focus{border-color:#d4af37}.manage-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.manage-actions-right{display:flex;gap:10px;margin-left:auto}.manage-btn{border:1px solid #333;background:#191919;color:#fff;padding:11px 20px;border-radius:12px;cursor:pointer;font-weight:700}.manage-btn:hover{border-color:#d4af37;color:#d4af37}.manage-btn.primary{background:#d4af37;border-color:#d4af37;color:#111}.manage-btn.primary:hover{color:#111}.project-edit,.certificate-edit{position:absolute;top:10px;right:52px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.1);color:#d4af37;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transform:scale(.8);transition:.25s;z-index:100}.certificate-card:hover .certificate-edit,.project-card:hover .project-edit{opacity:1;transform:scale(1)}.project-edit:hover,.certificate-edit:hover{background:#d4af37;color:#111}
+
+/* =========================================================
+   PUBLIC / ADMIN ACCESS CONTROL
+   Management controls are hidden until Admin Login succeeds.
+   ========================================================= */
+.admin-only{display:none !important}
+body.admin-mode .admin-only{display:inline-flex !important}
+body.admin-mode .experience-actions.admin-only{display:flex !important}
+body.admin-mode .project-edit.admin-only,
+body.admin-mode .certificate-edit.admin-only,
+body.admin-mode .delete-project.admin-only,
+body.admin-mode .delete-certificate.admin-only,
+body.admin-mode .delete-skill.admin-only,
+body.admin-mode .soft-skill-delete.admin-only,
+body.admin-mode .technical-skill-edit.admin-only{display:flex !important}
+
+.admin-login-btn{
+    border:1px solid rgba(212,175,55,.35);
+    background:rgba(212,175,55,.06);
+    color:#aaa;
+    padding:8px 14px;
+    border-radius:12px;
+    cursor:pointer;
+    font:inherit;
+    font-weight:700;
+    transition:.2s;
+}
+.admin-login-btn:hover{color:#d4af37;border-color:#d4af37}
+.admin-login-text{
+    color:rgba(255,255,255,.42);
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    transition:color .2s ease, opacity .2s ease;
+    opacity:.7;
+}
+.admin-login-text:hover{
+    color:#d4af37;
+    opacity:1;
+    text-decoration:underline;
+}
+
+.admin-status{
+    display:none;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+    justify-content:center;
+    font-size:12px;
+    color:#aaa;
+}
+body.admin-mode .admin-status{display:flex}
+.admin-status strong{color:#d4af37}
+
+.admin-overlay{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,.78);
+    backdrop-filter:blur(10px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100000;
+    padding:20px;
+}
+.admin-overlay.show{display:flex}
+.admin-panel-box{
+    width:min(560px,100%);
+    background:#111;
+    border:1px solid rgba(212,175,55,.28);
+    border-radius:24px;
+    box-shadow:0 30px 100px rgba(0,0,0,.75);
+    padding:28px;
+}
+.admin-panel-box h3{color:#fff;margin:0 0 6px}
+.admin-panel-box p{color:#999;font-size:13px;margin-bottom:20px}
+.admin-panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.admin-panel-action{
+    border:1px solid #333;background:#191919;color:#eee;
+    padding:14px;border-radius:13px;cursor:pointer;text-align:left;
+    font-weight:700;transition:.2s;
+}
+.admin-panel-action:hover{border-color:#d4af37;color:#d4af37;transform:translateY(-1px)}
+.admin-panel-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.admin-close,.admin-logout{
+    border:1px solid #333;background:#191919;color:#ddd;
+    padding:10px 16px;border-radius:11px;cursor:pointer;font-weight:700
+}
+.admin-logout{border-color:rgba(255,100,100,.25);color:#ff9999}
+.admin-input{
+    width:100%;box-sizing:border-box;padding:13px 14px;margin-top:7px;
+    border-radius:12px;border:1px solid #333;background:#191919;color:#fff;
+    outline:none;font:inherit;
+}
+.admin-input:focus{border-color:#d4af37}
+.admin-label{display:block;color:#ddd;font-weight:700;font-size:13px;margin-top:13px}
+.admin-error{display:none;color:#ff8b8b;font-size:12px;margin-top:10px}
+.admin-error.show{display:block}
+@media(max-width:600px){.admin-panel-grid{grid-template-columns:1fr}}
+
+
+.skill-management-actions{display:none;position:absolute;top:6px;right:6px;gap:4px;z-index:4}
+body.admin-mode .skill-management-actions{display:flex !important}
+.technical-skill-edit,.delete-skill,.soft-skill-edit,.soft-skill-delete{
+    width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.12);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:rgba(0,0,0,.65);font-size:10px;
+}
+.technical-skill-edit,.soft-skill-edit{color:#d4af37}
+.delete-skill,.soft-skill-delete{color:#ff7777}
+
+</style>
 </head>
 <body>
     <!-- Subtle animated icons across the whole page -->
@@ -2021,7 +2253,7 @@
                         <!-- Technical Skills rendered by JavaScript -->
                     </div>
                     <div class="skill-controls">
-                        <button class="btn-add-skill" id="addSkillBtn">
+                        <button class="btn-add-skill admin-only" id="addSkillBtn">
                             <i class="fas fa-plus"></i> Add Technical Skill
                         </button>
                     </div>
@@ -2035,25 +2267,25 @@
                     <div class="soft-skills-container" id="softSkillsContainer">
                         <!-- Soft Skills rendered by JavaScript -->
                     </div>
+                    <div class="soft-skill-controls">
+                        <button class="management-add-btn admin-only" id="addSoftSkillBtn">
+                            <i class="fas fa-plus"></i> Add Soft Skill
+                        </button>
+                    </div>
                 </div>
 
             </div>
 
             <!-- Experience Sub-tab -->
             <div class="sub-content" id="sub-experience">
-                <div class="exp-item">
-                    <h3><i class="fas fa-bolt"></i> [Internship / Volunteer Position]</h3>
-                    <p class="meta"><i class="fas fa-building"></i> [Organization Name] | [Year]</p>
-                    <p>Front-end development, testing, and documentation.</p>
+                <div id="experienceContainer">
+                    <!-- Experiences rendered by JavaScript -->
                 </div>
-                <div class="exp-item">
-                    <h3><i class="fas fa-trophy"></i> [Leadership / Competition]</h3>
-                    <p class="meta"><i class="fas fa-calendar-alt"></i> [Event Name] | [Year]</p>
-                    <p>Led a team of 5 and secured 2nd place in a hackathon.</p>
+                <div class="experience-controls">
+                    <button class="management-add-btn admin-only" id="addExperienceBtn">
+                        <i class="fas fa-plus"></i> Add Experience
+                    </button>
                 </div>
-                <p style="color:var(--color-muted); font-style:italic; margin-top:10px; opacity:0.7;">
-                    <i class="fas fa-pen"></i> * Add your actual experiences here.
-                </p>
             </div>
 
             <!-- Certificates Sub-tab -->
@@ -2065,7 +2297,7 @@
                 </div>
 
                 <div class="certificate-controls">
-                    <button class="btn-add-certificate" id="addCertificateBtn">
+                    <button class="btn-add-certificate admin-only" id="addCertificateBtn">
                         <i class="fas fa-certificate"></i> Add Certificate
                     </button>
                 </div>
@@ -2087,7 +2319,7 @@
             </div>
 
             <div class="project-controls">
-                <button class="btn-add" id="addProjectBtn"><i class="fas fa-plus-circle"></i> Add Project</button>
+                <button class="btn-add admin-only" id="addProjectBtn"><i class="fas fa-plus-circle"></i> Add Project</button>
             </div>
         </div>
     </section>
@@ -2110,7 +2342,14 @@
                     <p style="margin-bottom:25px; color:var(--color-muted);">
                         Get my detailed CV in PDF format.
                     </p>
-                    <a href="#" class="btn" download><i class="fas fa-download"></i> Download CV (PDF)</a>
+                    <div class="cv-buttons">
+    <a href="assets/ATS_CV.pdf"
+       class="btn"
+       download="ATS_CV.pdf">
+        <i class="fas fa-download"></i>
+        Download CV
+    </a>
+</div>
                     <p style="margin-top:18px; font-size:14px; color:var(--color-muted); opacity:0.6;">
                         <i class="fas fa-info-circle"></i> Upload your CV to 'assets' folder and update the link.
                     </p>
@@ -2157,10 +2396,87 @@
                 <i class="fas fa-heart" style="color:var(--color-gold);"></i> &amp;
                 <i class="fas fa-code"></i> using MYNexus Gold Edition.
             </p>
+
+            <div style="margin-top:16px;">
+                <a href="#" id="adminLoginBtn" class="admin-login-text" aria-label="Admin Login">
+                    <i class="fas fa-lock"></i> Admin Login
+                </a>
+
+                <div class="admin-status">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>Admin mode: <strong>ACTIVE</strong></span>
+                    <button id="openAdminPanelBtn" class="admin-login-btn" type="button">
+                        <i class="fas fa-sliders"></i> Admin Panel
+                    </button>
+                    <button id="logoutBtn" class="admin-login-btn" type="button">
+                        <i class="fas fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </div>
         </div>
     </footer>
 
     <button id="scrollTop" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- =========================================================
+     ADMIN LOGIN
+     ========================================================= -->
+<div class="admin-overlay" id="adminLoginOverlay" aria-hidden="true">
+    <div class="admin-panel-box">
+        <h3><i class="fas fa-lock"></i> Admin Login</h3>
+        <p>Public visitors cannot access portfolio management controls.</p>
+
+        <label class="admin-label" for="adminUsername">Username</label>
+        <input class="admin-input" id="adminUsername" autocomplete="username" placeholder="Enter admin username">
+
+        <label class="admin-label" for="adminPassword">Password</label>
+        <input class="admin-input" id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter admin password">
+
+        <div class="admin-error" id="adminLoginError">Invalid username or password.</div>
+
+        <div class="admin-panel-actions">
+            <button class="admin-close" id="adminLoginCancel" type="button">Cancel</button>
+            <button class="manage-btn primary" id="adminLoginSubmit" type="button">
+                <i class="fas fa-right-to-bracket"></i> Login
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     ADMIN PANEL
+     ========================================================= -->
+<div class="admin-overlay" id="adminPanelOverlay" aria-hidden="true">
+    <div class="admin-panel-box">
+        <h3><i class="fas fa-user-shield"></i> Admin Panel</h3>
+        <p>Only logged-in admin users can see and use the management controls.</p>
+
+        <div class="admin-panel-grid">
+            <button class="admin-panel-action" data-admin-target="education">
+                <i class="fas fa-code"></i> Manage Skills
+            </button>
+            <button class="admin-panel-action" data-admin-target="experience">
+                <i class="fas fa-briefcase"></i> Manage Experience
+            </button>
+            <button class="admin-panel-action" data-admin-target="certificates">
+                <i class="fas fa-certificate"></i> Manage Certificates
+            </button>
+            <button class="admin-panel-action" data-admin-target="projects">
+                <i class="fas fa-project-diagram"></i> Manage Projects
+            </button>
+        </div>
+
+        <div class="admin-panel-actions">
+            <button class="admin-close" id="adminPanelClose" type="button">Close</button>
+            <button class="admin-logout" id="adminPanelLogout" type="button">
+                <i class="fas fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="manage-modal" id="manageModal" aria-hidden="true"><div class="manage-dialog" role="dialog" aria-modal="true"><h3 id="manageModalTitle">Add Item</h3><div class="manage-step-label" id="manageStepLabel"></div><label class="manage-field-label" id="manageFieldLabel" for="manageField"></label><input class="manage-field" id="manageField" autocomplete="off"><div class="manage-actions"><button class="manage-btn" id="manageCancelBtn" type="button">Cancel</button><div class="manage-actions-right"><button class="manage-btn" id="manageBackBtn" type="button">Back</button><button class="manage-btn primary" id="manageNextBtn" type="button">Next</button></div></div></div></div>
+
 
     <!-- ========================================================= -->
     <!-- JAVASCRIPT -->
@@ -2250,8 +2566,21 @@
                     badge.className = "skill-badge";
                     badge.style.animationDelay = `${(index * 0.3).toFixed(1)}s`;
 
+                    const actionWrap = document.createElement("span");
+                    actionWrap.className = "skill-management-actions admin-only";
+
+                    const editBtn = document.createElement("button");
+                    editBtn.className = "technical-skill-edit admin-only";
+                    editBtn.type = "button";
+                    editBtn.innerHTML = '<i class="fas fa-pencil-alt"></i>';
+                    editBtn.title = "Edit this skill";
+                    editBtn.addEventListener("click", function(e) {
+                        e.stopPropagation();
+                        editTechSkill(index);
+                    });
+
                     const deleteBtn = document.createElement("button");
-                    deleteBtn.className = "delete-skill";
+                    deleteBtn.className = "delete-skill admin-only";
                     deleteBtn.innerHTML = "×";
                     deleteBtn.title = "Remove this skill";
                     deleteBtn.setAttribute("data-index", index);
@@ -2282,7 +2611,9 @@
                     name.className = "skill-name";
                     name.textContent = skill.name;
                     badge.appendChild(name);
-                    badge.appendChild(deleteBtn);
+                    actionWrap.appendChild(editBtn);
+                    actionWrap.appendChild(deleteBtn);
+                    badge.appendChild(actionWrap);
                     skillsContainer.appendChild(badge);
                 });
             }
@@ -2299,6 +2630,28 @@
                     return;
                 }
                 techSkills.splice(index, 1);
+                saveTechSkills();
+                renderTechSkills();
+            }
+
+            async function editTechSkill(index) {
+                if (!techSkills[index]) return;
+                const oldName = techSkills[index].name;
+                const newName = prompt("Edit technical skill name:", oldName);
+                if (!newName || !newName.trim()) return;
+
+                const name = newName.trim();
+                if (techSkills.some((s,i) => i !== index && s.name.toLowerCase() === name.toLowerCase())) {
+                    alert(`${name} is already in your skills.`);
+                    return;
+                }
+
+                techSkills[index].name = name;
+                techSkills[index].icon = "fas fa-spinner fa-spin";
+                renderTechSkills();
+
+                const iconUrl = await findAutomaticSkillIcon(name);
+                techSkills[index].icon = iconUrl || "fas fa-code";
                 saveTechSkills();
                 renderTechSkills();
             }
@@ -2389,30 +2742,237 @@
             }
 
             // =========================================================
-            // 4. SKILLS - PART 2: Soft Skills (Hover Buttons)
+            // 4. SKILLS - PART 2: Soft Skills (Add / Delete + Auto Icon)
             // =========================================================
             const defaultSoftSkills = [
-                { name: "Communication", icon: "fas fa-comments" },
-                { name: "Teamwork", icon: "fas fa-users" },
-                { name: "Problem Solving", icon: "fas fa-lightbulb" },
-                { name: "Time Management", icon: "fas fa-clock" },
-                { name: "Leadership", icon: "fas fa-users-cog" }
+                { id: 1, name: "Communication", icon: "fas fa-comments" },
+                { id: 2, name: "Teamwork", icon: "fas fa-users" },
+                { id: 3, name: "Problem Solving", icon: "fas fa-lightbulb" },
+                { id: 4, name: "Time Management", icon: "fas fa-clock" },
+                { id: 5, name: "Leadership", icon: "fas fa-users-cog" }
             ];
+
+            let savedSoftSkills = localStorage.getItem("mynexusSoftSkills");
+            let softSkills = savedSoftSkills ? JSON.parse(savedSoftSkills) : [...defaultSoftSkills];
+            if (!savedSoftSkills) localStorage.setItem("mynexusSoftSkills", JSON.stringify(softSkills));
+
+            let nextSoftSkillId = softSkills.reduce((max, skill) => Math.max(max, Number(skill.id) || 0), 0) + 1;
+
+            function saveSoftSkills() {
+                localStorage.setItem("mynexusSoftSkills", JSON.stringify(softSkills));
+            }
 
             function renderSoftSkills() {
                 if (!softSkillsContainer) return;
                 softSkillsContainer.innerHTML = "";
 
-                defaultSoftSkills.forEach(skill => {
+                softSkills.forEach((skill, index) => {
                     const btn = document.createElement("button");
                     btn.className = "soft-skill-btn";
-                    btn.innerHTML = `
-                        <i class="${skill.icon}"></i>
-                        ${skill.name}
-                    `;
+                    btn.type = "button";
+                    btn.style.position = "relative";
+                    btn.innerHTML = `<i class="${skill.icon || 'fas fa-star'}"></i> ${skill.name}`;
+
+                    const editBtn = document.createElement("button");
+                    editBtn.className = "soft-skill-edit admin-only";
+                    editBtn.type = "button";
+                    editBtn.title = "Edit soft skill";
+                    editBtn.innerHTML = '<i class="fas fa-pencil-alt"></i>';
+                    editBtn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        editSoftSkill(index);
+                    });
+
+                    const deleteBtn = document.createElement("button");
+                    deleteBtn.className = "soft-skill-delete admin-only";
+                    deleteBtn.type = "button";
+                    deleteBtn.title = "Remove soft skill";
+                    deleteBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    deleteBtn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (softSkills.length <= 1) {
+                            alert("You must have at least one soft skill!");
+                            return;
+                        }
+                        if (!confirm(`Remove ${skill.name}?`)) return;
+                        softSkills.splice(index, 1);
+                        saveSoftSkills();
+                        renderSoftSkills();
+                    });
+
+                    btn.appendChild(editBtn);
+                    btn.appendChild(deleteBtn);
                     softSkillsContainer.appendChild(btn);
                 });
             }
+
+            async function editSoftSkill(index) {
+                if (!softSkills[index]) return;
+                const oldName = softSkills[index].name;
+                const newName = prompt("Edit soft skill name:", oldName);
+                if (!newName || !newName.trim()) return;
+
+                const name = newName.trim();
+                if (softSkills.some((s,i) => i !== index && s.name.toLowerCase() === name.toLowerCase())) {
+                    alert(`${name} is already in your soft skills.`);
+                    return;
+                }
+
+                softSkills[index].name = name;
+                softSkills[index].icon = "fas fa-spinner fa-spin";
+                renderSoftSkills();
+
+                const iconUrl = await findAutomaticSkillIcon(name);
+                softSkills[index].icon = iconUrl || getSoftSkillFallbackIcon(name);
+                saveSoftSkills();
+                renderSoftSkills();
+            }
+
+            async function addSoftSkill() {
+                const skillName = prompt(
+                    "Enter soft skill name:\n\nExample: Creativity, Adaptability, Critical Thinking, Communication, Teamwork"
+                );
+                if (!skillName || !skillName.trim()) return;
+
+                const name = skillName.trim();
+                if (softSkills.some(skill => skill.name.toLowerCase() === name.toLowerCase())) {
+                    alert(`${name} is already in your soft skills.`);
+                    return;
+                }
+
+                const newSkill = {
+                    id: nextSoftSkillId++,
+                    name,
+                    icon: "fas fa-spinner fa-spin"
+                };
+                softSkills.push(newSkill);
+                renderSoftSkills();
+
+                const iconUrl = await findAutomaticSkillIcon(name);
+                newSkill.icon = iconUrl || getSoftSkillFallbackIcon(name);
+                saveSoftSkills();
+                renderSoftSkills();
+            }
+
+            function getSoftSkillFallbackIcon(name) {
+                const n = name.toLowerCase();
+                if (n.includes("communication") || n.includes("speaking")) return "fas fa-comments";
+                if (n.includes("team") || n.includes("collab")) return "fas fa-users";
+                if (n.includes("lead")) return "fas fa-user-tie";
+                if (n.includes("time")) return "fas fa-clock";
+                if (n.includes("problem") || n.includes("think") || n.includes("critical")) return "fas fa-lightbulb";
+                if (n.includes("creative") || n.includes("creativity")) return "fas fa-palette";
+                if (n.includes("adapt")) return "fas fa-arrows-rotate";
+                if (n.includes("stress")) return "fas fa-heart-pulse";
+                if (n.includes("organization")) return "fas fa-list-check";
+                return "fas fa-star";
+            }
+
+            const addSoftSkillBtn = document.getElementById("addSoftSkillBtn");
+            if (addSoftSkillBtn) addSoftSkillBtn.addEventListener("click", addSoftSkill);
+
+            // =========================================================
+            // 5. EXPERIENCE - Add / Edit / Delete
+            // =========================================================
+            const experienceContainer = document.getElementById("experienceContainer");
+            const addExperienceBtn = document.getElementById("addExperienceBtn");
+
+            const defaultExperiences = [
+                {
+                    id: 1,
+                    title: "[Internship / Volunteer Position]",
+                    organization: "[Organization Name]",
+                    year: "[Year]",
+                    description: "Front-end development, testing, and documentation.",
+                    icon: "fas fa-bolt"
+                },
+                {
+                    id: 2,
+                    title: "[Leadership / Competition]",
+                    organization: "[Event Name]",
+                    year: "[Year]",
+                    description: "Led a team of 5 and secured 2nd place in a hackathon.",
+                    icon: "fas fa-trophy"
+                }
+            ];
+
+            let savedExperiences = localStorage.getItem("mynexusExperiences");
+            let experiences = savedExperiences ? JSON.parse(savedExperiences) : [...defaultExperiences];
+            if (!savedExperiences) localStorage.setItem("mynexusExperiences", JSON.stringify(experiences));
+
+            let nextExperienceId = experiences.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
+
+            function saveExperiences() {
+                localStorage.setItem("mynexusExperiences", JSON.stringify(experiences));
+            }
+
+            function renderExperiences() {
+                if (!experienceContainer) return;
+                experienceContainer.innerHTML = "";
+
+                experiences.forEach((exp, index) => {
+                    const item = document.createElement("div");
+                    item.className = "exp-item experience-item-managed";
+                    item.innerHTML = `
+                        <div class="experience-actions admin-only">
+                            <button class="experience-edit admin-only" type="button" title="Edit experience" data-index="${index}">
+                                <i class="fas fa-pencil-alt"></i>
+                            </button>
+                            <button class="experience-delete admin-only" type="button" title="Remove experience" data-index="${index}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <h3><i class="${exp.icon || 'fas fa-briefcase'}"></i> ${escapeHtml(exp.title)}</h3>
+                        <p class="meta"><i class="fas fa-building"></i> ${escapeHtml(exp.organization)} | ${escapeHtml(exp.year)}</p>
+                        <p>${escapeHtml(exp.description)}</p>
+                    `;
+                    experienceContainer.appendChild(item);
+                });
+
+                experienceContainer.querySelectorAll(".experience-edit").forEach(btn => {
+                    btn.addEventListener("click", () => editExperience(Number(btn.dataset.index)));
+                });
+                experienceContainer.querySelectorAll(".experience-delete").forEach(btn => {
+                    btn.addEventListener("click", () => deleteExperience(Number(btn.dataset.index)));
+                });
+            }
+
+            function escapeHtml(value) {
+                const div = document.createElement("div");
+                div.textContent = value ?? "";
+                return div.innerHTML;
+            }
+            function addExperience() { openManageWizard("experience", "add", null); }
+
+            function editExperience(index) { openManageWizard("experience", "edit", index); }
+
+            function deleteExperience(index) {
+                if (!experiences[index]) return;
+                if (experiences.length <= 1) {
+                    alert("You must have at least one experience!");
+                    return;
+                }
+                if (!confirm(`Remove ${experiences[index].title}?`)) return;
+                experiences.splice(index, 1);
+                saveExperiences();
+                renderExperiences();
+            }
+
+            function getExperienceIcon(title) {
+                const n = title.toLowerCase();
+                if (n.includes("intern")) return "fas fa-briefcase";
+                if (n.includes("volunteer")) return "fas fa-hands-helping";
+                if (n.includes("leader") || n.includes("leadership")) return "fas fa-users-cog";
+                if (n.includes("competition") || n.includes("hackathon") || n.includes("award")) return "fas fa-trophy";
+                if (n.includes("project")) return "fas fa-project-diagram";
+                if (n.includes("developer") || n.includes("developer")) return "fas fa-laptop-code";
+                return "fas fa-briefcase";
+            }
+
+            if (addExperienceBtn) addExperienceBtn.addEventListener("click", addExperience);
+            renderExperiences();
 
             // Initial renders
             renderTechSkills();
@@ -2424,6 +2984,66 @@
                 addSkillBtn.addEventListener("click", addTechSkill);
             }
         });
+
+        // =========================================================
+        // Add/Edit wizard with Back support for Experience, Certificates and Projects
+        // =========================================================
+        const manageModal = document.getElementById("manageModal");
+        const manageField = document.getElementById("manageField");
+        const manageFieldLabel = document.getElementById("manageFieldLabel");
+        const manageStepLabel = document.getElementById("manageStepLabel");
+        const manageModalTitle = document.getElementById("manageModalTitle");
+        const manageBackBtn = document.getElementById("manageBackBtn");
+        const manageNextBtn = document.getElementById("manageNextBtn");
+        const manageCancelBtn = document.getElementById("manageCancelBtn");
+        let wizard = null;
+        const wizardFields = {
+            experience:["title","organization","year","description"],
+            certificate:["title","issuer","date","credential","image"],
+            project:["title","tools","problem","contribution","image","github","demo"]
+        };
+        const wizardLabels = {
+            experience:{title:"Experience / Position Name",organization:"Organization / Company / Event",year:"Year / Period",description:"Description / Contribution"},
+            certificate:{title:"Certificate Title",issuer:"Issuing Organization",date:"Date / Year",credential:"Credential ID / Verification Link",image:"Certificate Image Path (optional)"},
+            project:{title:"Project Title",tools:"Tools / Technologies",problem:"Problem",contribution:"Your Contribution",image:"Project Image Path (optional)",github:"GitHub URL (optional)",demo:"Live Demo URL (optional)"}
+        };
+        function openManageWizard(type,mode,index){
+            const fields=wizardFields[type]; const source=mode==='edit' ? (type==='experience'?experiences[index]:type==='certificate'?certificates[index]:projects[index]) : {};
+            if(mode==='edit' && !source) return;
+            wizard={type,mode,index,fields,values:fields.map(k=>source[k]??''),step:0};
+            manageModalTitle.textContent=(mode==='edit'?'Edit ':'Add ')+(type==='experience'?'Experience':type==='certificate'?'Certificate':'Project');
+            manageModal.classList.add('show'); manageModal.setAttribute('aria-hidden','false'); renderWizardStep();
+        }
+        function renderWizardStep(){
+            const key=wizard.fields[wizard.step];
+            manageStepLabel.textContent=`Step ${wizard.step+1} of ${wizard.fields.length}`;
+            manageFieldLabel.textContent=wizardLabels[wizard.type][key];
+            manageField.value=wizard.values[wizard.step]||'';
+            manageBackBtn.style.display=wizard.step===0?'none':'inline-block';
+            manageNextBtn.textContent=wizard.step===wizard.fields.length-1?(wizard.mode==='edit'?'Save Changes':'Finish'):'Next';
+            setTimeout(()=>manageField.focus(),30);
+        }
+        function closeManageWizard(){manageModal.classList.remove('show');manageModal.setAttribute('aria-hidden','true');wizard=null;}
+        function wizardSave(){
+            const v={}; wizard.fields.forEach((k,i)=>v[k]=wizard.values[i].trim());
+            if(wizard.fields.slice(0,4).some(k=>!v[k])){alert('Please complete all required details.');return;}
+            if(wizard.type==='experience'){
+                if(wizard.mode==='edit'){Object.assign(experiences[wizard.index],v,{icon:getExperienceIcon(v.title)});} else experiences.push({id:nextExperienceId++,...v,icon:getExperienceIcon(v.title)});
+                saveExperiences(); renderExperiences();
+            } else if(wizard.type==='certificate'){
+                if(wizard.mode==='edit') Object.assign(certificates[wizard.index],v); else certificates.push({id:nextCertificateId++,...v});
+                saveCertificates(); renderCertificates();
+            } else {
+                if(wizard.mode==='edit') Object.assign(projects[wizard.index],v); else projects.push({id:nextProjectId++,...v});
+                saveProjects(); renderProjects();
+            }
+            closeManageWizard();
+        }
+        manageNextBtn?.addEventListener('click',()=>{if(!wizard)return; const value=manageField.value.trim(); if(!value && wizard.step<4){alert('Please enter this detail.');return;} wizard.values[wizard.step]=manageField.value; if(wizard.step<wizard.fields.length-1){wizard.step++;renderWizardStep();}else wizardSave();});
+        manageBackBtn?.addEventListener('click',()=>{if(!wizard)return; wizard.values[wizard.step]=manageField.value; if(wizard.step>0){wizard.step--;renderWizardStep();}});
+        manageCancelBtn?.addEventListener('click',closeManageWizard);
+        manageModal?.addEventListener('click',e=>{if(e.target===manageModal)closeManageWizard();});
+        manageField?.addEventListener('keydown',e=>{if(e.key==='Enter')manageNextBtn.click();});
 
         // =========================================================
         // 5. PROJECTS
@@ -2559,7 +3179,9 @@
 
                 card.innerHTML = `
                     <div class="certificate-graphic">
-                        <i class="fas ${icon}"></i>
+                        ${certificate.image
+                            ? `<img src="${certificate.image}" alt="${certificate.title} certificate image" style="width:100%;height:100%;object-fit:contain;display:block;">`
+                            : `<i class="fas ${icon}"></i>`}
                     </div>
                     <div class="certificate-body">
                         <h3>${certificate.title}</h3>
@@ -2570,13 +3192,16 @@
                             ${certificate.credential}
                         </span>
                     </div>
-                    <button class="delete-certificate" data-id="${certificate.id}" title="Remove certificate">
+                    <button class="certificate-edit admin-only" data-index="${index}" title="Edit certificate"><i class="fas fa-pencil-alt"></i></button>
+                    <button class="delete-certificate admin-only" data-id="${certificate.id}" title="Remove certificate">
                         <i class="fas fa-times"></i>
                     </button>
                 `;
 
                 container.appendChild(card);
             });
+
+            document.querySelectorAll('.certificate-edit').forEach(btn => { btn.addEventListener('click', function(e){ e.stopPropagation(); editCertificate(Number(this.dataset.index)); }); });
 
             document.querySelectorAll('.delete-certificate').forEach(btn => {
                 btn.addEventListener('click', function(e) {
@@ -2597,36 +3222,11 @@
             saveCertificates();
             renderCertificates();
         }
+        function addCertificate() { openManageWizard("certificate", "add", null); }
 
-        function addCertificate() {
-            const title = prompt('Enter certificate title:');
-            if (!title || title.trim() === '') return;
+        function editCertificate(index) { openManageWizard("certificate", "edit", index); }
 
-            const issuer = prompt('Enter issuing organization:');
-            if (!issuer || issuer.trim() === '') return;
-
-            const date = prompt('Enter certificate date/year:');
-            if (!date || date.trim() === '') return;
-
-            const credential = prompt('Enter credential ID or verification note:');
-            if (!credential || credential.trim() === '') return;
-
-            certificates.push({
-                id: nextCertificateId++,
-                title: title.trim(),
-                issuer: issuer.trim(),
-                date: date.trim(),
-                credential: credential.trim()
-            });
-
-            saveCertificates();
-            renderCertificates();
-
-            const wrapper = document.getElementById('certificatesWrapper');
-            if (wrapper) wrapper.scrollLeft = wrapper.scrollWidth;
-        }
-
-                function saveProjects() {
+        function saveProjects() {
             localStorage.setItem("mynexusProjects", JSON.stringify(projects));
         }
 
@@ -2634,7 +3234,7 @@
             const container = document.getElementById('projectsContainer');
             container.innerHTML = '';
 
-            projects.forEach(project => {
+            projects.forEach((project, index) => {
                 const card = document.createElement('div');
                 card.className = 'project-card';
                 card.innerHTML = `
@@ -2651,10 +3251,13 @@
                             ${project.demo ? `<a class="project-demo-link" href="${project.demo}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : ''}
                         </p>
                     </div>
-                    <button class="delete-project" data-id="${project.id}"><i class="fas fa-times"></i></button>
+                    <button class="project-edit admin-only" data-index="${index}" title="Edit project"><i class="fas fa-pencil-alt"></i></button>
+                    <button class="delete-project admin-only" data-id="${project.id}"><i class="fas fa-times"></i></button>
                 `;
                 container.appendChild(card);
             });
+
+            document.querySelectorAll('.project-edit').forEach(btn => { btn.addEventListener('click', function(e){ e.stopPropagation(); editProject(Number(this.dataset.index)); }); });
 
             document.querySelectorAll('.delete-project').forEach(btn => {
                 btn.addEventListener('click', function(e) {
@@ -2674,40 +3277,9 @@
             saveProjects();
             renderProjects();
         }
+        function addProject() { openManageWizard("project", "add", null); }
 
-        function addProject() {
-            const title = prompt('Enter project title:');
-            if (!title || title.trim() === '') return;
-
-            const tools = prompt('Enter tools used (e.g., HTML · CSS · JS):');
-            if (!tools || tools.trim() === '') return;
-
-            const problem = prompt('Describe the problem your project solved:');
-            if (!problem || problem.trim() === '') return;
-
-            const contribution = prompt('Describe your contribution:');
-            if (!contribution || contribution.trim() === '') return;
-
-            const image = prompt('Enter project image path (e.g., images/my-project.png):') || '';
-            const github = prompt('Enter GitHub project URL (optional):') || '';
-            const demo = prompt('Enter Live Demo URL (optional, press Cancel or leave blank to skip):') || '';
-
-            projects.push({
-                id: nextProjectId++,
-                title: title.trim(),
-                tools: tools.trim(),
-                problem: problem.trim(),
-                contribution: contribution.trim(),
-                image: image.trim(),
-                github: github.trim(),
-                demo: demo.trim()
-            });
-
-            saveProjects();
-            renderProjects();
-            const wrapper = document.getElementById('projectsWrapper');
-            wrapper.scrollLeft = wrapper.scrollWidth;
-        }
+        function editProject(index) { openManageWizard("project", "edit", index); }
 
         document.getElementById('addProjectBtn').addEventListener('click', addProject);
 
@@ -2718,6 +3290,135 @@
 
         renderProjects();
         renderCertificates();
+
+
+        // =========================================================
+        // ADMIN AUTHENTICATION / PUBLIC MODE
+        // Front-end-only protection for a static HTML portfolio.
+        // Change these credentials before publishing.
+        // =========================================================
+        const ADMIN_USERNAME = "admin";
+        const ADMIN_PASSWORD = "admin123";
+
+        const adminLoginBtn = document.getElementById("adminLoginBtn");
+        const adminLoginOverlay = document.getElementById("adminLoginOverlay");
+        const adminPanelOverlay = document.getElementById("adminPanelOverlay");
+        const adminUsername = document.getElementById("adminUsername");
+        const adminPassword = document.getElementById("adminPassword");
+        const adminLoginError = document.getElementById("adminLoginError");
+        const adminLoginSubmit = document.getElementById("adminLoginSubmit");
+        const adminLoginCancel = document.getElementById("adminLoginCancel");
+        const openAdminPanelBtn = document.getElementById("openAdminPanelBtn");
+        const adminPanelClose = document.getElementById("adminPanelClose");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const adminPanelLogout = document.getElementById("adminPanelLogout");
+
+        function isAdminLoggedIn(){
+            return sessionStorage.getItem("mynexusAdminLoggedIn") === "true";
+        }
+
+        function setAdminMode(enabled){
+            document.body.classList.toggle("admin-mode", enabled);
+            if(enabled){
+                sessionStorage.setItem("mynexusAdminLoggedIn","true");
+            }else{
+                sessionStorage.removeItem("mynexusAdminLoggedIn");
+                closeAdminLogin();
+                closeAdminPanel();
+            }
+        }
+
+        function openAdminLogin(){
+            adminLoginOverlay.classList.add("show");
+            adminLoginOverlay.setAttribute("aria-hidden","false");
+            adminLoginError.classList.remove("show");
+            adminUsername.value = "";
+            adminPassword.value = "";
+            setTimeout(() => adminUsername.focus(),50);
+        }
+
+        function closeAdminLogin(){
+            adminLoginOverlay.classList.remove("show");
+            adminLoginOverlay.setAttribute("aria-hidden","true");
+        }
+
+        function openAdminPanel(){
+            if(!isAdminLoggedIn()) return openAdminLogin();
+            adminPanelOverlay.classList.add("show");
+            adminPanelOverlay.setAttribute("aria-hidden","false");
+        }
+
+        function closeAdminPanel(){
+            adminPanelOverlay.classList.remove("show");
+            adminPanelOverlay.setAttribute("aria-hidden","true");
+        }
+
+        function performAdminLogin(){
+            const username = adminUsername.value.trim();
+            const password = adminPassword.value;
+
+            if(username === ADMIN_USERNAME && password === ADMIN_PASSWORD){
+                setAdminMode(true);
+                closeAdminLogin();
+                openAdminPanel();
+            }else{
+                adminLoginError.classList.add("show");
+                adminPassword.value = "";
+                adminPassword.focus();
+            }
+        }
+
+        function performLogout(){
+            setAdminMode(false);
+        }
+
+        adminLoginBtn?.addEventListener("click",(e)=>{
+            e.preventDefault();
+            openAdminLogin();
+        });
+        adminLoginCancel?.addEventListener("click",closeAdminLogin);
+        adminLoginSubmit?.addEventListener("click",performAdminLogin);
+        openAdminPanelBtn?.addEventListener("click",openAdminPanel);
+        adminPanelClose?.addEventListener("click",closeAdminPanel);
+        logoutBtn?.addEventListener("click",performLogout);
+        adminPanelLogout?.addEventListener("click",performLogout);
+
+        [adminUsername,adminPassword].forEach(input=>{
+            input?.addEventListener("keydown",e=>{
+                if(e.key === "Enter") performAdminLogin();
+            });
+        });
+
+        adminLoginOverlay?.addEventListener("click",e=>{
+            if(e.target === adminLoginOverlay) closeAdminLogin();
+        });
+        adminPanelOverlay?.addEventListener("click",e=>{
+            if(e.target === adminPanelOverlay) closeAdminPanel();
+        });
+
+        document.querySelectorAll("[data-admin-target]").forEach(btn=>{
+            btn.addEventListener("click",()=>{
+                const target = btn.dataset.adminTarget;
+                closeAdminPanel();
+
+                if(target === "education"){
+                    document.getElementById("education")?.scrollIntoView({behavior:"smooth"});
+                    document.querySelector('#eduSubNav a[data-sub="skills"]')?.click();
+                }else if(target === "experience"){
+                    document.getElementById("education")?.scrollIntoView({behavior:"smooth"});
+                    document.querySelector('#eduSubNav a[data-sub="experience"]')?.click();
+                }else if(target === "certificates"){
+                    document.getElementById("education")?.scrollIntoView({behavior:"smooth"});
+                    document.querySelector('#eduSubNav a[data-sub="certificates"]')?.click();
+                }else if(target === "projects"){
+                    document.getElementById("projects")?.scrollIntoView({behavior:"smooth"});
+                }
+            });
+        });
+
+        // Never expose management controls to a public visitor.
+        setAdminMode(isAdminLoggedIn());
+
 
         // =========================================================
         // 6. HAMBURGER
@@ -2752,6 +3453,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     </script>
+
 
 </body>
 </html>
