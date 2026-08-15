@@ -3060,50 +3060,39 @@ body.admin-mode .skill-management-actions{display:flex !important}
             },
             {
                 id: 2,
-                title: '💄 Cosmetics',
-                tools: 'Figma · HCI · UI/UX Design',
-                problem: 'A team-based HCI project for a beauty product e-commerce website.',
-                contribution: 'Designed the Login Page as my main contribution to the team project.',
-                image: 'images/login-page.png',
-                github: 'https://github.com/DiliniPriyadarshani/Cosmetics-hci-project'
-            },
-            {
-                id: 3,
                 title: '📚 FocusFlow — AI Study Planner',
                 tools: 'React · Vite · JavaScript · CSS · AI',
                 problem: 'Students often struggle to organize study goals, available time, topics, and revision into a realistic study schedule.',
                 contribution: 'Designed and developed an AI-powered study planning web app with personalized study plans, progress tracking, calendar scheduling, focus sessions, and an interactive student dashboard.',
                 image: 'images/focusflow-project.png',
                 demo: 'https://focus-flow-project-coral.vercel.app'
+            },
+            {
+                id: 3,
+                title: '💄 Cosmetics',
+                tools: 'Figma · HCI · UI/UX Design',
+                problem: 'A team-based HCI project for a beauty product e-commerce website.',
+                contribution: 'Designed the Login Page as my main contribution to the team project.',
+                image: 'images/login-page.png',
+                github: 'https://github.com/DiliniPriyadarshani/Cosmetics-hci-project'
             }
         ];
 
-        let savedProjects = localStorage.getItem("mynexusProjects");
-        let projects = savedProjects ? JSON.parse(savedProjects) : [...defaultProjects];
+        /*
+         * PROJECTS ARE INTENTIONALLY FIXED TO EXACTLY 3 ITEMS.
+         * This also clears any old/duplicated project data from localStorage,
+         * including the previously duplicated Cosmetics project.
+         */
+        const PROJECT_STORAGE_KEY = "mynexusProjects";
+        let projects = defaultProjects.map(project => ({ ...project }));
 
-        // Keep project data in sync with the code defaults when a project already exists in localStorage.
-        // Replace the original placeholder projects with the three permanent projects.
-        const oldPlaceholderProjectTitles = [
-            '🌐 E-Commerce Website',
-            '📱 Mobile Weather App',
-            '🤖 AI Chatbot Assistant',
-            '📊 Data Analytics Dashboard'
-        ];
-        projects = projects.filter(project => !oldPlaceholderProjectTitles.includes(project.title));
+        // Always keep the portfolio project list clean and limited to these 3.
+        // Any old localStorage entries, duplicates, or placeholder projects are removed.
+        localStorage.setItem(PROJECT_STORAGE_KEY, JSON.stringify(projects));
 
-        defaultProjects.forEach(defaultProject => {
-            const existing = projects.find(p => Number(p.id) === Number(defaultProject.id));
-            if (existing) {
-                Object.assign(existing, defaultProject);
-            } else {
-                projects.push({ ...defaultProject });
-            }
-        });
+        let nextProjectId = 4;
 
-        localStorage.setItem("mynexusProjects", JSON.stringify(projects));
-
-        let nextProjectId = projects.length ? Math.max(...projects.map(p => Number(p.id) || 0)) + 1 : 1;
-
+        
         // =========================================================
         // 5B. CERTIFICATES
         // =========================================================
@@ -3257,15 +3246,24 @@ body.admin-mode .skill-management-actions{display:flex !important}
         }
 
         function deleteProject(id) {
-            if (projects.length <= 1) {
-                alert('You must have at least one project!');
+            // Keep exactly the 3 permanent portfolio projects.
+            if (projects.length <= 3) {
+                alert('The portfolio must contain exactly 3 projects: MYNexus Portfolio, FocusFlow, and Cosmetics.');
                 return;
             }
             projects = projects.filter(p => p.id !== id);
             saveProjects();
             renderProjects();
         }
-        function addProject() { openManageWizard("project", "add", null); }
+
+        function addProject() {
+            // Prevent accidentally creating a 4th project.
+            if (projects.length >= 3) {
+                alert('Only these 3 projects are allowed in the portfolio: MYNexus Portfolio, FocusFlow, and Cosmetics.');
+                return;
+            }
+            openManageWizard("project", "add", null);
+        }
 
         function editProject(index) { openManageWizard("project", "edit", index); }
 
